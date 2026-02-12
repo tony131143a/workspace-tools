@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>添加工作流阶段 - Workspace-Tools Reference</title>
+<title>修改 Hook 行为 - Workspace-Tools Reference</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
@@ -51,6 +51,7 @@
   .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
   .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
   .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
   .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
   .op-list { list-style: none; padding: 0; }
   .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
@@ -129,12 +130,12 @@
 
 </style>
 </head>
-<body data-page="add-phase">
+<body data-page="modify-hook">
 <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 <nav class="sidebar">
   <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
   <div class="sidebar-group">
-    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+    <a href="../index.html" class="sidebar-link active" data-page="index">首页</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">01 架构</span>
@@ -150,31 +151,91 @@
     <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">03 自动化</span>
-    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
-    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
-    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
-    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
-    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+    <span class="sidebar-group-label">03 Skills</span>
+    <a href="../03-skills/skills-overview.html" class="sidebar-link" data-page="skills-overview">Skills 概览</a>
+    <a href="../03-skills/skill-definition.html" class="sidebar-link" data-page="skill-definition">Skill 定义与创建</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">04 自定义</span>
-    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
-    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
-    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
-    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
-    <a href="../04-customization/add-phase.html" class="sidebar-link active" data-page="add-phase">添加阶段</a>
-    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
-    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+    <span class="sidebar-group-label">04 自动化</span>
+    <a href="../04-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../04-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../04-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../04-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../04-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">05 自定义</span>
+    <a href="../05-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../05-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../05-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../05-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../05-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../05-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../05-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
   </div>
 </nav>
 <div class="page-wrapper">
-<nav class="topnav"><div class="nav-inner"><a href="../index.html" class="nav-brand">Workspace-Tools Docs</a><div class="nav-links"><div class="nav-group"><a href="../index.html" class="nav-link" data-page="index">首页</a></div><div class="nav-group"><span class="nav-group-label">01 架构</span><div class="nav-dropdown"><a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a><a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a><a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a></div></div><div class="nav-group"><span class="nav-group-label">02 核心系统</span><div class="nav-dropdown"><a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a><a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a><a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a><a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a></div></div><div class="nav-group"><span class="nav-group-label">03 自动化</span><div class="nav-dropdown"><a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a><a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a><a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a><a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a><a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a></div></div><div class="nav-group"><span class="nav-group-label">04 自定义</span><div class="nav-dropdown"><a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a><a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a><a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a><a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a><a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a><a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a><a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a></div></div></div></div></nav>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a href="../index.html" class="nav-link" data-page="index">首页</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 Skills</span>
+        <div class="nav-dropdown">
+          <a href="../03-skills/skills-overview.html" class="nav-link" data-page="skills-overview">Skills 概览</a>
+          <a href="../03-skills/skill-definition.html" class="nav-link" data-page="skill-definition">Skill 定义与创建</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../04-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../04-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../04-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../04-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../04-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">05 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../05-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../05-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../05-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../05-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../05-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../05-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../05-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
 
 <div class="hero">
   <div class="hero-tag">CUSTOMIZATION</div>
-  <h1>添加工作流阶段</h1>
-  <p>向任务工作流管道中添加新的执行阶段，仅适用于 Claude Code</p>
+  <h1>修改 Hook 行为</h1>
+  <p>修改 Hook 的上下文注入或验证逻辑，仅适用于 Claude Code</p>
 </div>
 
 <div class="container">
@@ -182,142 +243,191 @@
 <!-- SECTION 01 -->
 <div class="section">
   <div class="section-head"><span class="sn">01</span><span class="st">需要修改的文件</span></div>
-  <p class="sd">添加新工作流阶段所需的文件清单</p>
+  <p class="sd">修改 Hook 行为所需的文件清单</p>
   <div class="card">
     <div class="card-head"><h3>文件清单</h3><span class="card-badge">CC</span></div>
     <div class="card-body">
       <table class="compare-table">
         <thead><tr><th>文件</th><th>操作</th><th>是否必须</th></tr></thead>
         <tbody>
-          <tr><td>任务 <code>task.json</code></td><td>修改 <code>next_action</code></td><td class="highlight">是</td></tr>
-          <tr><td><code>.claude/agents/dispatch.md</code></td><td>修改</td><td class="highlight">是</td></tr>
-          <tr><td><code>.claude/agents/{新agent}.md</code></td><td>创建</td><td class="dim">如需新 agent</td></tr>
-          <tr><td><code>inject-subagent-context.py</code></td><td>修改</td><td class="dim">如需新 agent</td></tr>
+          <tr><td><code>.claude/hooks/{hook}.py</code></td><td>修改</td><td class="highlight">是</td></tr>
+          <tr><td><code>.claude/settings.json</code></td><td>修改</td><td class="dim">如需改 matcher/timeout</td></tr>
           <tr><td><code>workspace-tools-local/SKILL.md</code></td><td>更新</td><td class="highlight">是</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-  <div class="insight">
-    <h4>标准阶段</h4>
-    <p>默认工作流：<code>implement → check → finish → create-pr</code></p>
+  <div class="card">
+    <div class="card-head"><h3>Hook 类型</h3><span class="card-badge">REFERENCE</span></div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead><tr><th>Hook</th><th>文件</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>SessionStart</td><td><code>session-start.py</code></td><td>注入初始上下文</td></tr>
+          <tr><td>PreToolUse:Task</td><td><code>inject-subagent-context.py</code></td><td>注入 agent 上下文</td></tr>
+          <tr><td>SubagentStop:check</td><td><code>ralph-loop.py</code></td><td>质量门禁</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 
 <!-- SECTION 02 -->
 <div class="section">
-  <div class="section-head"><span class="sn">02</span><span class="st">更新 task.json</span></div>
-  <p class="sd">步骤 1：修改 next_action 数组，在合适位置插入新阶段</p>
+  <div class="section-head"><span class="sn">02</span><span class="st">理解 Hook 结构</span></div>
+  <p class="sd">步骤 1：Hook 通过 stdin 接收 JSON，通过 stdout 输出 JSON</p>
   <div class="op-grid">
     <div class="op-card cat-blue">
-      <h4>在 implement 之后插入</h4>
+      <h4>输入示例</h4>
       <div class="spec-block">{
-  <span class="key">"next_action"</span>: [
-    {<span class="key">"phase"</span>: <span class="num">1</span>, <span class="key">"action"</span>: <span class="str">"implement"</span>},
-    {<span class="key">"phase"</span>: <span class="num">2</span>, <span class="key">"action"</span>: <span class="str">"review"</span>},
-    {<span class="key">"phase"</span>: <span class="num">3</span>, <span class="key">"action"</span>: <span class="str">"check"</span>},
-    {<span class="key">"phase"</span>: <span class="num">4</span>, <span class="key">"action"</span>: <span class="str">"finish"</span>},
-    {<span class="key">"phase"</span>: <span class="num">5</span>, <span class="key">"action"</span>: <span class="str">"create-pr"</span>}
-  ]
+  <span class="key">"hook_event"</span>: <span class="str">"PreToolUse"</span>,
+  <span class="key">"tool_name"</span>: <span class="str">"Task"</span>,
+  <span class="key">"tool_input"</span>: {
+    <span class="key">"subagent_type"</span>: <span class="str">"implement"</span>,
+    <span class="key">"prompt"</span>: <span class="str">"..."</span>
+  }
 }</div>
     </div>
     <div class="op-card cat-purple">
-      <h4>在 implement 之前插入</h4>
+      <h4>输出示例</h4>
       <div class="spec-block">{
-  <span class="key">"next_action"</span>: [
-    {<span class="key">"phase"</span>: <span class="num">1</span>, <span class="key">"action"</span>: <span class="str">"design"</span>},
-    {<span class="key">"phase"</span>: <span class="num">2</span>, <span class="key">"action"</span>: <span class="str">"implement"</span>},
-    {<span class="key">"phase"</span>: <span class="num">3</span>, <span class="key">"action"</span>: <span class="str">"check"</span>},
-    {<span class="key">"phase"</span>: <span class="num">4</span>, <span class="key">"action"</span>: <span class="str">"finish"</span>}
-  ]
+  <span class="key">"result"</span>: <span class="str">"continue"</span>,
+  <span class="key">"message"</span>: <span class="str">"可选注入消息"</span>,
+  <span class="key">"updatedInput"</span>: {
+    <span class="key">"prompt"</span>: <span class="str">"修改后的 prompt..."</span>
+  }
 }</div>
     </div>
+  </div>
+  <div class="insight">
+    <h4>结果类型</h4>
+    <p><code>continue</code>：允许操作，可修改输入 | <code>block</code>：阻止操作</p>
   </div>
 </div>
 
 <!-- SECTION 03 -->
 <div class="section">
-  <div class="section-head"><span class="sn">03</span><span class="st">更新 Dispatch Agent</span></div>
-  <p class="sd">步骤 2：编辑 .claude/agents/dispatch.md，添加新阶段的处理逻辑</p>
+  <div class="section-head"><span class="sn">03</span><span class="st">修改 Hook 逻辑</span></div>
+  <p class="sd">步骤 2：根据需求修改对应的 Hook 文件</p>
   <div class="card">
-    <div class="card-head"><h3>Dispatch 配置示例</h3><span class="card-badge">MARKDOWN</span></div>
+    <div class="card-head"><h3>添加会话启动上下文</h3><span class="card-badge">session-start.py</span></div>
     <div class="card-body">
-      <div class="spec-block"><span class="comment">### review 阶段（新增）</span>
-- <span class="key">用途</span>：在 check 之前审查实现
-- <span class="key">调用</span>：<span class="str">Task(subagent_type="review")</span>
-- <span class="key">下一步</span>：进入 check 阶段</div>
-      <p class="card-note">同时更新工作流描述，将新阶段加入执行顺序列表</p>
+      <div class="spec-block"><span class="key">def</span> <span class="str">get_additional_context</span>():
+    context = []
+    custom_path = os.path.join(repo_root, <span class="str">".workspace-tools/custom.md"</span>)
+    <span class="key">if</span> os.path.exists(custom_path):
+        <span class="key">with</span> <span class="str">open</span>(custom_path) <span class="key">as</span> f:
+            context.append(f<span class="str">"## 自定义上下文\n{f.read()}"</span>)
+    <span class="key">return</span> <span class="str">"\n"</span>.join(context)
+
+<span class="comment"># 在 main() 中：</span>
+message = f<span class="str">"{existing_message}\n\n{get_additional_context()}"</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>添加 Agent 验证</h3><span class="card-badge">inject-subagent-context.py</span></div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">def</span> <span class="str">validate_agent_input</span>(subagent_type, prompt):
+    <span class="key">if</span> subagent_type == <span class="str">"implement"</span> <span class="key">and</span> <span class="str">"git commit"</span> <span class="key">in</span> prompt.lower():
+        <span class="key">return</span> <span class="num">False</span>, <span class="str">"implement agent 禁止执行 commit"</span>
+    <span class="key">return</span> <span class="num">True</span>, <span class="num">None</span>
+
+<span class="comment"># 在 main() 中：</span>
+valid, error = validate_agent_input(subagent_type, prompt)
+<span class="key">if not</span> valid:
+    print(json.dumps({<span class="str">"result"</span>: <span class="str">"block"</span>, <span class="str">"message"</span>: error}))
+    <span class="key">return</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>添加验证命令</h3><span class="card-badge">ralph-loop.py</span></div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">ADDITIONAL_COMMANDS</span> = [<span class="str">"pnpm test:unit"</span>]
+
+<span class="key">def</span> <span class="str">get_verify_commands</span>():
+    commands = read_worktree_yaml_verify()
+    commands.extend(<span class="key">ADDITIONAL_COMMANDS</span>)
+    <span class="key">return</span> commands</div>
     </div>
   </div>
 </div>
 
 <!-- SECTION 04 -->
 <div class="section">
-  <div class="section-head"><span class="sn">04</span><span class="st">创建 Agent 与更新 Hook</span></div>
-  <p class="sd">步骤 3-4：如果新阶段需要新的 agent，创建定义文件并更新 Hook</p>
+  <div class="section-head"><span class="sn">04</span><span class="st">修改 Settings</span></div>
+  <p class="sd">步骤 3：如需调整 matcher 或 timeout，编辑 .claude/settings.json</p>
   <div class="card">
-    <div class="card-head"><h3>Agent 定义示例</h3><span class="card-badge">TEMPLATE</span></div>
+    <div class="card-head"><h3>修改 timeout</h3><span class="card-badge">JSON</span></div>
     <div class="card-body">
-      <div class="spec-block">---
-<span class="key">name</span>: <span class="str">review</span>
-<span class="key">description</span>: <span class="str">在 check 阶段前审查实现。</span>
-<span class="key">tools</span>: <span class="str">Read, Glob, Grep</span>
----
-<span class="comment"># Review Agent</span>
-<span class="comment">## 核心职责</span>
-1. 审查代码变更
-2. 对照需求检查
-<span class="comment">## 禁止操作</span>
-- 编写代码（由 implement 负责）
-- Git 操作</div>
+      <div class="spec-block">{<span class="key">"hooks"</span>: {<span class="key">"PreToolUse"</span>: [{
+  <span class="key">"matcher"</span>: <span class="str">"Task"</span>,
+  <span class="key">"hooks"</span>: [{
+    <span class="key">"type"</span>: <span class="str">"command"</span>,
+    <span class="key">"command"</span>: <span class="str">"python3 ..."</span>,
+    <span class="key">"timeout"</span>: <span class="num">60</span>
+  }]
+}]}}</div>
     </div>
   </div>
   <div class="card">
-    <div class="card-head"><h3>更新 Hook</h3><span class="card-badge">PYTHON</span></div>
+    <div class="card-head"><h3>修改 matcher</h3><span class="card-badge">JSON</span></div>
     <div class="card-body">
-      <div class="spec-block"><span class="key">AGENT_REVIEW</span> = <span class="str">"review"</span>
-<span class="key">AGENTS_ALL</span> = (..., <span class="key">AGENT_REVIEW</span>)
-
-<span class="key">def</span> <span class="str">get_review_context</span>(repo_root, task_dir):
-    ...
-
-<span class="key">elif</span> subagent_type == <span class="key">AGENT_REVIEW</span>:
-    context = get_review_context(repo_root, task_dir)</div>
-      <p class="card-note">详见 <a href="add-agent.html" style="color:var(--cyan)">add-agent.md</a></p>
+      <div class="spec-block">{<span class="key">"hooks"</span>: {<span class="key">"SubagentStop"</span>: [{
+  <span class="key">"matcher"</span>: <span class="str">"check|my-agent"</span>,
+  <span class="key">"hooks"</span>: [...]
+}]}}</div>
     </div>
   </div>
 </div>
 
 <!-- SECTION 05 -->
 <div class="section">
-  <div class="section-head"><span class="sn">05</span><span class="st">更新任务模板与记录</span></div>
-  <p class="sd">步骤 5-6：更新 task.py 中的默认 next_action，并在 workspace-tools-local 中记录</p>
+  <div class="section-head"><span class="sn">05</span><span class="st">记录与测试</span></div>
+  <p class="sd">步骤 4：在 workspace-tools-local 中记录，并进行测试验证</p>
   <div class="card">
-    <div class="card-head"><h3>更新任务模板</h3><span class="card-badge">PYTHON</span></div>
+    <div class="card-head"><h3>workspace-tools-local 记录格式</h3><span class="card-badge">DOCS</span></div>
     <div class="card-body">
-      <div class="spec-block"><span class="key">default_next_action</span> = [
-    {<span class="str">"phase"</span>: <span class="num">1</span>, <span class="str">"action"</span>: <span class="str">"implement"</span>},
-    {<span class="str">"phase"</span>: <span class="num">2</span>, <span class="str">"action"</span>: <span class="str">"review"</span>},     <span class="comment"># 新增阶段</span>
-    {<span class="str">"phase"</span>: <span class="num">3</span>, <span class="str">"action"</span>: <span class="str">"check"</span>},
-    {<span class="str">"phase"</span>: <span class="num">4</span>, <span class="str">"action"</span>: <span class="str">"finish"</span>},
-]</div>
+      <div class="spec-block"><span class="comment">## Hook 变更</span>
+
+<span class="comment">#### session-start.py</span>
+- <span class="key">Hook 事件</span>：<span class="str">SessionStart</span>
+- <span class="key">变更</span>：<span class="str">添加自定义上下文注入</span>
+- <span class="key">修改行</span>：<span class="num">45-60</span>
+- <span class="key">日期</span>：<span class="str">2026-01-31</span>
+- <span class="key">原因</span>：<span class="str">需要注入项目特定上下文</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>测试方法</h3><span class="card-badge">TEST</span></div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment"># 测试 session-start</span>
+<span class="str">python3 .claude/hooks/session-start.py</span>
+
+<span class="comment"># 测试 inject-subagent-context</span>
+<span class="str">echo '{"tool_input":{"subagent_type":"implement","prompt":"test"}}' | \</span>
+  <span class="str">python3 .claude/hooks/inject-subagent-context.py</span>
+
+<span class="comment"># 测试 ralph-loop</span>
+<span class="str">echo '{"subagent_type":"check","output":"test"}' | \</span>
+  <span class="str">python3 .claude/hooks/ralph-loop.py</span></div>
+      <p class="card-note">集成测试：启动新会话 → 验证 session-start → 调用 subagent → 验证注入 → 验证 Ralph Loop</p>
     </div>
   </div>
 </div>
 
 <!-- SECTION 06 -->
 <div class="section">
-  <div class="section-head"><span class="sn">06</span><span class="st">常见阶段模式与检查清单</span></div>
-  <p class="sd">常见的阶段组合模式和完成检查</p>
+  <div class="section-head"><span class="sn">06</span><span class="st">常见修改与检查清单</span></div>
+  <p class="sd">常见的 Hook 修改场景和完成检查</p>
   <div class="card">
-    <div class="card-head"><h3>常见阶段模式</h3><span class="card-badge">PATTERNS</span></div>
+    <div class="card-head"><h3>常见修改</h3><span class="card-badge">REFERENCE</span></div>
     <div class="card-body">
       <table class="compare-table">
-        <thead><tr><th>模式</th><th>阶段顺序</th></tr></thead>
+        <thead><tr><th>场景</th><th>修改文件</th><th>做法</th></tr></thead>
         <tbody>
-          <tr><td>设计优先</td><td><code>design → implement → check</code></td></tr>
-          <tr><td>测试驱动</td><td><code>implement → test → check</code></td></tr>
-          <tr><td>调研优先</td><td><code>research → implement → check</code></td></tr>
+          <tr><td>添加文件到会话上下文</td><td><code>session-start.py</code></td><td>在 <code>files_to_inject</code> 列表中添加路径</td></tr>
+          <tr><td>跳过特定 agent 的注入</td><td><code>inject-subagent-context.py</code></td><td>在 <code>SKIP_INJECTION</code> 列表中添加 agent 名</td></tr>
+          <tr><td>添加自定义验证</td><td><code>ralph-loop.py</code></td><td>添加 <code>custom_check()</code> 并在 <code>verify()</code> 中调用</td></tr>
         </tbody>
       </table>
     </div>
@@ -326,13 +436,11 @@
     <div class="card-head"><h3>检查清单</h3><span class="card-badge">CHECKLIST</span></div>
     <div class="card-body">
       <ul class="op-list">
-        <li><span class="op-name">✓</span><span class="op-desc">task.json 已更新新阶段</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">dispatch.md 已添加阶段处理</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">Agent 已创建（如需要）</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">Hook 已更新（如需新 agent）</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">任务模板已更新</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">Hook 逻辑已修改</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">Settings 已更新（如需要）</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">手动测试通过</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">集成测试通过</span></li>
         <li><span class="op-name">✓</span><span class="op-desc">已在 workspace-tools-local 中记录</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">已测试工作流</span></li>
       </ul>
     </div>
   </div>
@@ -348,3 +456,6 @@
 </div>
 </body>
 </html>
+
+
+

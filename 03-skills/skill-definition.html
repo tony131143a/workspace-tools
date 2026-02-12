@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>定制总览 - Workspace-Tools Reference</title>
+<title>Skill 定义与创建 - Workspace-Tools Reference</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
@@ -34,6 +34,8 @@
   .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
   .card-body { padding: 24px; }
   .card-note { font-size: 0.8rem; color: var(--text3); margin-bottom: 18px; font-style: italic; }
+  .mermaid { display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 24px 16px; overflow-x: auto; border: 1px solid rgba(25,34,64,0.6); }
+  .mermaid svg { max-width: 100%; height: auto; }
   .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
   .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
   .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
@@ -66,12 +68,10 @@
   .spec-block .str { color: var(--green); }
   .spec-block .num { color: var(--orange); }
   .spec-block .comment { color: var(--text3); font-style: italic; }
-  .mermaid { display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 24px 16px; overflow-x: auto; border: 1px solid rgba(25,34,64,0.6); }
-  .mermaid svg { max-width: 100%; height: auto; }
   .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
   .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
   .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
-  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--blue); text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-group { position: relative; }
@@ -83,10 +83,8 @@
   .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
   .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
   .hero { padding-top: 48px; }
-
-  /* ============================================
-     SIDEBAR NAVIGATION
-     ============================================ */
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
   .sidebar {
     position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
     background: var(--bg-raised); border-right: 1px solid var(--border);
@@ -116,11 +114,8 @@
     color: var(--blue); background: rgba(74,158,255,0.08);
     border-left-color: var(--blue); font-weight: 500;
   }
-  /* Push main content right */
   .page-wrapper { margin-left: 260px; }
-  /* Hide old topnav */
   .topnav { display: none !important; }
-  /* Mobile toggle */
   .sidebar-toggle {
     display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
@@ -132,15 +127,14 @@
     .sidebar-toggle { display: block; }
     .page-wrapper { margin-left: 0; }
   }
-
 </style>
 </head>
-<body data-page="overview">
+<body data-page="skill-definition">
 <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 <nav class="sidebar">
   <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
   <div class="sidebar-group">
-    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+    <a href="../index.html" class="sidebar-link active" data-page="index">首页</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">01 架构</span>
@@ -156,26 +150,31 @@
     <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">03 自动化</span>
-    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
-    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
-    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
-    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
-    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+    <span class="sidebar-group-label">03 Skills</span>
+    <a href="../03-skills/skills-overview.html" class="sidebar-link" data-page="skills-overview">Skills 概览</a>
+    <a href="../03-skills/skill-definition.html" class="sidebar-link" data-page="skill-definition">Skill 定义与创建</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">04 自定义</span>
-    <a href="../04-customization/overview.html" class="sidebar-link active" data-page="overview">概览</a>
-    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
-    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
-    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
-    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
-    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
-    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+    <span class="sidebar-group-label">04 自动化</span>
+    <a href="../04-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../04-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../04-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../04-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../04-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">05 自定义</span>
+    <a href="../05-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../05-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../05-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../05-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../05-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../05-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../05-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
   </div>
 </nav>
 <div class="page-wrapper">
-<!-- NAVIGATION BAR -->
+
 <nav class="topnav">
   <div class="nav-inner">
     <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
@@ -201,216 +200,262 @@
         </div>
       </div>
       <div class="nav-group">
-        <span class="nav-group-label">03 自动化</span>
+        <span class="nav-group-label">03 Skills</span>
         <div class="nav-dropdown">
-          <a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
-          <a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
-          <a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
-          <a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
-          <a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+          <a href="../03-skills/skills-overview.html" class="nav-link" data-page="skills-overview">Skills 概览</a>
+          <a href="../03-skills/skill-definition.html" class="nav-link" data-page="skill-definition">Skill 定义与创建</a>
         </div>
       </div>
       <div class="nav-group">
-        <span class="nav-group-label">04 自定义</span>
+        <span class="nav-group-label">04 自动化</span>
         <div class="nav-dropdown">
-          <a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a>
-          <a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
-          <a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
-          <a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
-          <a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
-          <a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
-          <a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+          <a href="../04-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../04-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../04-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../04-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../04-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">05 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../05-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../05-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../05-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../05-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../05-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../05-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../05-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
         </div>
       </div>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <div class="hero-tag">CUSTOMIZATION</div>
-  <h1>定制总览</h1>
-  <p>Workspace-Tools 常见定制场景速查，帮助快速定位需要修改的文件</p>
+  <div class="hero-tag">SKILLS</div>
+  <h1>Skill 定义与创建</h1>
+  <p>SKILL.md 文件格式、目录结构、创建流程与最佳实践</p>
 </div>
 
 <div class="container">
 
-<!-- SECTION 01: 快速参考表 -->
+<!-- ========== SECTION 01: SKILL.md 文件格式 ========== -->
 <div class="section">
   <div class="section-head">
     <span class="sn">01</span>
-    <span class="st">快速参考表</span>
+    <span class="st">SKILL.md 文件格式</span>
   </div>
-  <p class="sd">平台标记：All = 所有平台（Claude Code + Cursor） | CC = 仅 Claude Code</p>
+  <p class="sd">每个 Skill 的核心是一个 SKILL.md 文件，使用 YAML frontmatter 声明元数据，正文为 Markdown 格式的知识内容。</p>
 
   <div class="card">
     <div class="card-head">
-      <h3>定制场景速查</h3>
+      <h3>基本结构</h3>
+      <span class="card-badge">SPEC</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment">// SKILL.md 文件结构</span>
+<span class="key">---</span>
+<span class="key">name</span>: <span class="str">my-skill-name</span>
+<span class="key">description</span>: <span class="str">|</span>
+  <span class="str">Skill 的用途描述。AI 根据这段文字判断何时加载此 Skill。</span>
+  <span class="str">包含触发词：当用户提到 "关键词A"、"关键词B" 时触发。</span>
+<span class="key">---</span>
+
+<span class="comment"># Skill 标题</span>
+
+<span class="comment">## 正文内容</span>
+Markdown 格式的知识、规范、指南、示例代码等。
+AI 在加载此 Skill 后会参考这些内容来执行任务。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>YAML Frontmatter 字段</h3>
       <span class="card-badge">REFERENCE</span>
     </div>
     <div class="card-body">
       <table class="compare-table">
         <thead>
-          <tr><th>定制场景</th><th>需要修改的文件</th><th>平台</th></tr>
+          <tr><th>字段</th><th>必填</th><th>说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="add-command.html" style="color:var(--cyan)">添加斜杠命令</a></td><td><code>commands/</code>、<code>workspace-tools-local</code></td><td class="highlight">All</td></tr>
-          <tr><td><a href="add-agent.html" style="color:var(--cyan)">添加 Agent</a></td><td><code>agents/</code>、hook、jsonl、<code>workspace-tools-local</code></td><td class="warn">CC</td></tr>
-          <tr><td><a href="modify-hook.html" style="color:var(--cyan)">修改 Hook</a></td><td><code>hooks/</code>、<code>settings.json</code>、<code>workspace-tools-local</code></td><td class="warn">CC</td></tr>
-          <tr><td><a href="add-spec.html" style="color:var(--cyan)">添加 Spec 类别</a></td><td><code>spec/</code>、jsonl、<code>workspace-tools-local</code></td><td class="highlight">All</td></tr>
-          <tr><td><a href="change-verify.html" style="color:var(--cyan)">修改验证命令</a></td><td><code>worktree.yaml</code></td><td class="warn">CC</td></tr>
-          <tr><td><a href="add-phase.html" style="color:var(--cyan)">添加工作流阶段</a></td><td><code>task.json</code>、<code>dispatch</code>、<code>workspace-tools-local</code></td><td class="warn">CC</td></tr>
-          <tr><td>添加 post_create 步骤</td><td><code>worktree.yaml</code></td><td class="warn">CC</td></tr>
-          <tr><td>修改会话启动</td><td><code>session-start.py</code>、<code>workspace-tools-local</code></td><td class="warn">CC</td></tr>
-          <tr><td>添加核心脚本</td><td><code>scripts/</code>、<code>workspace-tools-local</code></td><td class="highlight">All</td></tr>
-          <tr><td>修改任务类型</td><td><code>task.py</code>、jsonl 模板</td><td class="highlight">All</td></tr>
+          <tr><td><code>name</code></td><td class="highlight">是</td><td>Skill 唯一标识符，用于 <code>/skill-name</code> 调用</td></tr>
+          <tr><td><code>description</code></td><td class="highlight">是</td><td>用途描述 + 触发词，AI 据此判断何时自动加载</td></tr>
+        </tbody>
+      </table>
+      <p class="card-note">description 是 Skill 被自动触发的关键 — 写得越精确，AI 匹配越准确</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 02: 目录结构 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">Skill 目录结构</span>
+  </div>
+  <p class="sd">Skill 可以是单文件（仅 SKILL.md），也可以包含附属资源。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>简单 Skill vs 复杂 Skill</h3>
+      <span class="card-badge">COMPARISON</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment">// 简单 Skill — 仅知识文档</span>
+.claude/skills/workspace-tools-local/
+└── SKILL.md                    <span class="comment"># 项目定制记录</span>
+
+<span class="comment">// 复杂 Skill — 含附属资源</span>
+.claude/skills/dark-tech-html/
+├── SKILL.md                    <span class="comment"># 设计系统规范</span>
+└── assets/
+    └── template.html           <span class="comment"># HTML 模板文件</span>
+
+<span class="comment">// Meta Skill — 含参考文档体系</span>
+.claude/skills/workspace-tools-meta/
+├── SKILL.md                    <span class="comment"># 系统概览 + 快速参考</span>
+└── references/
+    ├── core/                   <span class="comment"># 全平台通用文档 (6 files)</span>
+    ├── claude-code/            <span class="comment"># Claude Code 专属 (7 files)</span>
+    ├── how-to-modify/          <span class="comment"># 定制指南 (7 files)</span>
+    └── meta/                   <span class="comment"># 文档模板 (3 files)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 03: 创建流程 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">创建新 Skill</span>
+  </div>
+  <p class="sd">创建 Skill 的完整步骤，从目录创建到内容编写。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>创建步骤</h3>
+      <span class="card-badge">GUIDE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>步骤</th><th>操作</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>mkdir -p .claude/skills/my-skill/</code></td><td>创建 Skill 目录</td></tr>
+          <tr><td>2</td><td>创建 <code>SKILL.md</code></td><td>编写 YAML frontmatter + Markdown 正文</td></tr>
+          <tr><td>3</td><td>添加附属资源（可选）</td><td>模板文件、示例代码等放在子目录中</td></tr>
+          <tr><td>4</td><td>测试触发</td><td>在对话中使用触发词，验证 AI 是否正确加载</td></tr>
+          <tr><td>5</td><td>记录到 workspace-tools-local</td><td>在 Local Skill 中记录新增的 Skill</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-</div>
 
-<!-- SECTION 02: 各场景详细说明 -->
-<div class="section">
-  <div class="section-head">
-    <span class="sn">02</span>
-    <span class="st">各场景详细说明</span>
-  </div>
-  <p class="sd">每个定制场景的关键文件和操作步骤概览</p>
-
-  <div class="op-grid">
-    <div class="op-card cat-blue">
-      <h4>添加斜杠命令 <span class="op-count">All</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">commands/</span><span class="op-desc">创建命令提示文件</span></li>
-        <li><span class="op-name">.cursor/</span><span class="op-desc">可选 Cursor 镜像</span></li>
-        <li><span class="op-name">workspace-tools-local</span><span class="op-desc">记录变更</span></li>
-      </ul>
-      <div class="insight" style="margin-top:12px">
-        <p>创建带 YAML frontmatter 的命令文件 → 按需镜像到 Cursor → 记录到 workspace-tools-local</p>
-      </div>
+  <div class="card">
+    <div class="card-head">
+      <h3>workspace-tools-local 模板</h3>
+      <span class="card-badge">TEMPLATE</span>
     </div>
+    <div class="card-body">
+      <p class="card-note">创建项目级 workspace-tools-local Skill 的标准模板</p>
+      <div class="spec-block"><span class="key">---</span>
+<span class="key">name</span>: <span class="str">workspace-tools-local</span>
+<span class="key">description</span>: <span class="str">|</span>
+  <span class="str">Project-specific Workspace-Tools customizations for [PROJECT_NAME].</span>
+  <span class="str">This skill documents modifications made to the vanilla Workspace-Tools</span>
+  <span class="str">system in this project.</span>
+<span class="key">---</span>
 
-    <div class="op-card cat-purple">
-      <h4>添加 Agent <span class="op-count">CC</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">agents/</span><span class="op-desc">创建 Agent 定义</span></li>
-        <li><span class="op-name">hook</span><span class="op-desc">添加处理逻辑</span></li>
-        <li><span class="op-name">jsonl</span><span class="op-desc">创建上下文模板</span></li>
-        <li><span class="op-name">dispatch</span><span class="op-desc">加入流水线（可选）</span></li>
-      </ul>
-    </div>
+<span class="comment"># Workspace-Tools Local - [PROJECT_NAME]</span>
 
-    <div class="op-card cat-green">
-      <h4>修改 Hook <span class="op-count">CC</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">hooks/</span><span class="op-desc">修改 Hook 逻辑</span></li>
-        <li><span class="op-name">settings.json</span><span class="op-desc">调整 matcher/timeout</span></li>
-        <li><span class="op-name">workspace-tools-local</span><span class="op-desc">记录变更</span></li>
-      </ul>
-    </div>
+<span class="key">## Base Version</span>
+Workspace-Tools version: <span class="num">0.3.0-beta.5</span>
+Date initialized: <span class="num">2026-XX-XX</span>
 
-    <div class="op-card cat-orange">
-      <h4>添加 Spec 类别 <span class="op-count">All</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">spec/</span><span class="op-desc">创建分类目录和索引</span></li>
-        <li><span class="op-name">jsonl</span><span class="op-desc">更新模板引用</span></li>
-        <li><span class="op-name">workspace-tools-local</span><span class="op-desc">记录变更</span></li>
-      </ul>
-    </div>
+<span class="key">## Customizations</span>
 
-    <div class="op-card cat-cyan">
-      <h4>修改验证命令 <span class="op-count">CC</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">worktree.yaml</span><span class="op-desc">修改 verify 部分</span></li>
-      </ul>
-      <div class="insight" style="margin-top:12px">
-        <p>仅需修改一个文件，命令按快→慢顺序排列</p>
-      </div>
-    </div>
+<span class="key">### Commands Added</span>
+(none yet)
 
-    <div class="op-card cat-pink">
-      <h4>添加工作流阶段 <span class="op-count">CC</span></h4>
-      <ul class="op-list">
-        <li><span class="op-name">task.json</span><span class="op-desc">修改 next_action 数组</span></li>
-        <li><span class="op-name">dispatch</span><span class="op-desc">添加阶段处理逻辑</span></li>
-        <li><span class="op-name">agents/</span><span class="op-desc">创建新 Agent（如需）</span></li>
-      </ul>
+<span class="key">### Agents Modified</span>
+(none yet)
+
+<span class="key">### Hooks Changed</span>
+(none yet)
+
+<span class="key">## Changelog</span>
+<span class="key">### 2026-XX-XX</span>
+- Initial setup</div>
     </div>
   </div>
 </div>
 
-<!-- SECTION 03: 其他定制场景 -->
-<div class="section">
-  <div class="section-head">
-    <span class="sn">03</span>
-    <span class="st">其他定制场景</span>
-  </div>
-  <p class="sd">较简单的定制操作，通常只需修改一两个文件</p>
-
-  <div class="card">
-    <div class="card-head">
-      <h3>添加 post_create 步骤</h3>
-      <span class="card-badge">CC</span>
-    </div>
-    <div class="card-body">
-      <p style="color:var(--text2);font-size:0.85rem;margin-bottom:16px">在 worktree 创建后添加自动执行的设置步骤。仅需修改 <code>.workspace-tools/worktree.yaml</code> 的 <code>post_create</code> 部分。</p>
-      <div class="spec-block"><span class="key">post_create</span>:
-  - <span class="str">pnpm install</span>
-  - <span class="str">pnpm db:migrate</span>    <span class="comment"># 新增</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <h3>修改会话启动</h3>
-      <span class="card-badge">CC</span>
-    </div>
-    <div class="card-body">
-      <p style="color:var(--text2);font-size:0.85rem">修改 Claude Code 会话启动时注入的上下文。修改 <code>.claude/hooks/session-start.py</code> 的注入逻辑，然后记录到 <code>workspace-tools-local/SKILL.md</code>。</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <h3>添加核心脚本</h3>
-      <span class="card-badge">All</span>
-    </div>
-    <div class="card-body">
-      <p style="color:var(--text2);font-size:0.85rem">在 <code>.workspace-tools/scripts/</code> 下创建新脚本，如需共享工具则修改 <code>common/</code> 子目录，最后记录到 <code>workspace-tools-local/SKILL.md</code>。</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <h3>修改任务类型</h3>
-      <span class="card-badge">All</span>
-    </div>
-    <div class="card-body">
-      <p style="color:var(--text2);font-size:0.85rem">添加或修改任务的 <code>dev_type</code>（如 frontend、backend）。修改 <code>.workspace-tools/scripts/task.py</code> 的 <code>init-context</code> 逻辑，创建对应的 JSONL 模板，记录到 <code>workspace-tools-local/SKILL.md</code>。</p>
-    </div>
-  </div>
-</div>
-
-<!-- SECTION 04: 通用原则 -->
+<!-- ========== SECTION 04: Skill 整合命令 ========== -->
 <div class="section">
   <div class="section-head">
     <span class="sn">04</span>
-    <span class="st">通用原则</span>
+    <span class="st">Skill 整合命令</span>
   </div>
-  <p class="sd">所有定制操作都应遵循的基本规则</p>
+  <p class="sd">通过 /workspace-tools:integrate-skill 命令，可以将外部 Skill 的知识沉淀到项目 Spec 中。</p>
 
   <div class="card">
     <div class="card-head">
-      <h3>定制规范</h3>
-      <span class="card-badge">RULES</span>
+      <h3>整合流程</h3>
+      <span class="card-badge">WORKFLOW</span>
     </div>
     <div class="card-body">
+      <div class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#1e3a5f', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#4a9eff', 'lineColor': '#4a5f80', 'fontSize': '13px'}}}%%
+graph LR
+    A["读取 Skill 内容"] --> B["分析概念/模式/注意事项"]
+    B --> C["确定整合目标<br/>frontend/backend/docs"]
+    C --> D["更新 .workspace-tools/spec/<br/>对应文档"]
+    D --> E["创建示例文件<br/>（可选）"]
+    E --> F["更新 index.md"]
+
+    style A fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style D fill:#1a1040,stroke:#a78bfa,stroke-width:2px
+    style F fill:#081f18,stroke:#34d399,stroke-width:2px
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>Skill vs Spec 的区别</h4>
+    <p><strong>Skill</strong> 是 AI 按需加载的知识包，适合领域能力和系统文档。<strong>Spec</strong> 是通过 Hook 强制注入的编码规范，适合必须遵守的项目约定。<code>/workspace-tools:integrate-skill</code> 的作用是将 Skill 中的关键知识提取并固化到 Spec 中，确保 Agent 在编码时自动遵守。</p>
+  </div>
+</div>
+
+<!-- ========== SECTION 05: 最佳实践 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">最佳实践</span>
+  </div>
+  <p class="sd">编写高质量 Skill 的关键原则。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-green">
+      <h4>应该做 <span class="op-count">DO</span></h4>
       <ul class="op-list">
-        <li><span class="op-name">记录变更</span><span class="op-desc">所有定制变更必须记录到 <code>workspace-tools-local/SKILL.md</code></span></li>
-        <li><span class="op-name">命名规范</span><span class="op-desc">文件命名使用 kebab-case（如 <code>my-command.md</code>）</span></li>
-        <li><span class="op-name">手动测试</span><span class="op-desc">修改后进行手动测试验证</span></li>
-        <li><span class="op-name">Hook 同步</span><span class="op-desc">Hook 修改需同步检查 <code>settings.json</code> 中的 matcher 和 timeout 配置</span></li>
+        <li><span class="op-name">精确触发词</span><span class="op-desc">在 description 中列出明确的触发场景和关键词</span></li>
+        <li><span class="op-name">结构化内容</span><span class="op-desc">使用清晰的标题层级、表格、代码块组织知识</span></li>
+        <li><span class="op-name">包含示例</span><span class="op-desc">提供真实的代码示例和使用场景</span></li>
+        <li><span class="op-name">版本标注</span><span class="op-desc">记录 Skill 适用的工具版本和更新日期</span></li>
+        <li><span class="op-name">及时更新</span><span class="op-desc">每次修改 Workspace-Tools 后同步更新 workspace-tools-local</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-orange">
+      <h4>不应该做 <span class="op-count">DON'T</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">修改 meta</span><span class="op-desc">永远不要为项目定制修改 workspace-tools-meta</span></li>
+        <li><span class="op-name">模糊描述</span><span class="op-desc">避免过于宽泛的 description，会导致误触发</span></li>
+        <li><span class="op-name">重复内容</span><span class="op-desc">已在 Spec 中的规范不需要在 Skill 中重复</span></li>
+        <li><span class="op-name">忽略记录</span><span class="op-desc">不要跳过在 workspace-tools-local 中记录变更</span></li>
       </ul>
     </div>
   </div>
@@ -421,10 +466,17 @@
 <div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
 
 <script>
-  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+  mermaid.initialize({
+    startOnLoad: true, theme: 'dark', securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 35 }
+  });
   const p = document.body.dataset.page;
   document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
 </script>
 </div>
 </body>
 </html>
+
+
+

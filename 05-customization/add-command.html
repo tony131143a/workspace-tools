@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>修改验证命令 - Workspace-Tools Reference</title>
+<title>添加斜杠命令 - Workspace-Tools Reference</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
@@ -53,6 +53,7 @@
   .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
   .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
   .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-card .op-count { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(74,158,255,0.1); color: var(--blue); padding: 2px 8px; border-radius: 10px; }
   .op-list { list-style: none; padding: 0; }
   .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
   .op-list li:last-child { border-bottom: none; }
@@ -130,12 +131,12 @@
 
 </style>
 </head>
-<body data-page="change-verify">
+<body data-page="add-command">
 <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 <nav class="sidebar">
   <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
   <div class="sidebar-group">
-    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+    <a href="../index.html" class="sidebar-link active" data-page="index">首页</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">01 架构</span>
@@ -151,46 +152,111 @@
     <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">03 自动化</span>
-    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
-    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
-    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
-    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
-    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+    <span class="sidebar-group-label">03 Skills</span>
+    <a href="../03-skills/skills-overview.html" class="sidebar-link" data-page="skills-overview">Skills 概览</a>
+    <a href="../03-skills/skill-definition.html" class="sidebar-link" data-page="skill-definition">Skill 定义与创建</a>
   </div>
   <div class="sidebar-group">
-    <span class="sidebar-group-label">04 自定义</span>
-    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
-    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
-    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
-    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
-    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
-    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
-    <a href="../04-customization/change-verify.html" class="sidebar-link active" data-page="change-verify">修改验证</a>
+    <span class="sidebar-group-label">04 自动化</span>
+    <a href="../04-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../04-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../04-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../04-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../04-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">05 自定义</span>
+    <a href="../05-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../05-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../05-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../05-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../05-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../05-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../05-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
   </div>
 </nav>
 <div class="page-wrapper">
-<nav class="topnav"><div class="nav-inner"><a href="../index.html" class="nav-brand">Workspace-Tools Docs</a><div class="nav-links"><div class="nav-group"><a href="../index.html" class="nav-link" data-page="index">首页</a></div><div class="nav-group"><span class="nav-group-label">01 架构</span><div class="nav-dropdown"><a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a><a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a><a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a></div></div><div class="nav-group"><span class="nav-group-label">02 核心系统</span><div class="nav-dropdown"><a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a><a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a><a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a><a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a></div></div><div class="nav-group"><span class="nav-group-label">03 自动化</span><div class="nav-dropdown"><a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a><a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a><a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a><a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a><a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a></div></div><div class="nav-group"><span class="nav-group-label">04 自定义</span><div class="nav-dropdown"><a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a><a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a><a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a><a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a><a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a><a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a><a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a></div></div></div></div></nav>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a href="../index.html" class="nav-link" data-page="index">首页</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 Skills</span>
+        <div class="nav-dropdown">
+          <a href="../03-skills/skills-overview.html" class="nav-link" data-page="skills-overview">Skills 概览</a>
+          <a href="../03-skills/skill-definition.html" class="nav-link" data-page="skill-definition">Skill 定义与创建</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../04-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../04-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../04-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../04-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../04-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">05 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../05-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../05-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../05-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../05-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../05-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../05-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../05-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
 
 <div class="hero">
   <div class="hero-tag">CUSTOMIZATION</div>
-  <h1>修改验证命令</h1>
-  <p>添加或修改 Ralph Loop 验证命令，仅适用于 Claude Code</p>
+  <h1>添加斜杠命令</h1>
+  <p>添加新的 /workspace-tools:my-command 斜杠命令，适用于所有平台（Claude Code + Cursor）</p>
 </div>
 
 <div class="container">
 
 <!-- SECTION 01 -->
 <div class="section">
-  <div class="section-head"><span class="sn">01</span><span class="st">需要修改的文件</span></div>
-  <p class="sd">仅需修改一个文件</p>
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">需要修改的文件</span>
+  </div>
+  <p class="sd">创建命令所需的文件清单</p>
   <div class="card">
-    <div class="card-head"><h3>文件清单</h3><span class="card-badge">CC</span></div>
+    <div class="card-head"><h3>文件清单</h3><span class="card-badge">All</span></div>
     <div class="card-body">
       <table class="compare-table">
-        <thead><tr><th>文件</th><th>操作</th><th>必须</th></tr></thead>
+        <thead><tr><th>文件</th><th>操作</th><th>是否必须</th></tr></thead>
         <tbody>
-          <tr><td><code>.workspace-tools/worktree.yaml</code></td><td>修改 <code>verify</code> 部分</td><td class="highlight">是</td></tr>
+          <tr><td><code>.claude/commands/workspace-tools/my-command.md</code></td><td>创建</td><td class="highlight">是</td></tr>
+          <tr><td><code>.cursor/commands/my-command.md</code></td><td>创建</td><td class="dim">可选（镜像）</td></tr>
+          <tr><td><code>workspace-tools-local/SKILL.md</code></td><td>更新文档</td><td class="highlight">是</td></tr>
         </tbody>
       </table>
     </div>
@@ -199,161 +265,157 @@
 
 <!-- SECTION 02 -->
 <div class="section">
-  <div class="section-head"><span class="sn">02</span><span class="st">编辑 worktree.yaml</span></div>
-  <p class="sd">步骤 1：打开 .workspace-tools/worktree.yaml，修改 verify 部分</p>
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">创建命令文件</span>
+  </div>
+  <p class="sd">步骤 1：创建带 YAML frontmatter 的命令文件</p>
   <div class="card">
-    <div class="card-head"><h3>基本配置</h3><span class="card-badge">YAML</span></div>
+    <div class="card-head"><h3>命令文件模板</h3><span class="card-badge">TEMPLATE</span></div>
     <div class="card-body">
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">pnpm lint</span>
-  - <span class="str">pnpm typecheck</span>
-  - <span class="str">pnpm test</span>          <span class="comment"># 新增</span></div>
+      <div class="spec-block"><span class="comment">--- YAML frontmatter ---</span>
+<span class="key">name</span>: <span class="str">my-command</span>
+<span class="key">description</span>: <span class="str">命令的简短描述</span>
+---
+
+<span class="comment"># My Command</span>
+
+<span class="comment">## Purpose</span>
+命令的详细用途说明。
+
+<span class="comment">## When to Use</span>
+- 场景 1
+- 场景 2
+
+<span class="comment">## Workflow</span>
+1. 第一步
+2. 第二步
+3. 第三步
+
+<span class="comment">## Output</span>
+命令的输出内容。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>命名约定</h3><span class="card-badge">CONVENTION</span></div>
+    <div class="card-body">
+      <ul class="op-list">
+        <li><span class="op-name">kebab-case</span><span class="op-desc">使用 <code>my-command</code>，而非 <code>myCommand</code></span></li>
+        <li><span class="op-name">类别前缀</span><span class="op-desc">按需添加：<code>check-backend</code>、<code>before-frontend-dev</code></span></li>
+      </ul>
     </div>
   </div>
 </div>
 
 <!-- SECTION 03 -->
 <div class="section">
-  <div class="section-head"><span class="sn">03</span><span class="st">常见场景</span></div>
-  <p class="sd">不同项目类型的验证命令配置示例</p>
-  <div class="op-grid">
-    <div class="op-card cat-blue">
-      <h4>添加测试验证</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">pnpm lint</span>
-  - <span class="str">pnpm typecheck</span>
-  - <span class="str">pnpm test</span></div>
-    </div>
-    <div class="op-card cat-purple">
-      <h4>添加构建验证</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">pnpm lint</span>
-  - <span class="str">pnpm typecheck</span>
-  - <span class="str">pnpm build</span></div>
-    </div>
-    <div class="op-card cat-green">
-      <h4>特定测试套件</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">pnpm lint</span>
-  - <span class="str">pnpm typecheck</span>
-  - <span class="str">pnpm test:unit</span>        <span class="comment"># 仅快速单元测试</span></div>
-    </div>
-    <div class="op-card cat-orange">
-      <h4>Go 项目</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">go fmt ./...</span>
-  - <span class="str">go vet ./...</span>
-  - <span class="str">golangci-lint run</span>
-  - <span class="str">go test ./...</span></div>
-    </div>
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">镜像到 Cursor（可选）</span>
   </div>
-
-  <div class="op-grid" style="margin-top:16px">
-    <div class="op-card cat-blue">
-      <h4>Python 项目</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">ruff check .</span>
-  - <span class="str">mypy .</span>
-  - <span class="str">pytest -x</span></div>
-    </div>
-    <div class="op-card cat-purple">
-      <h4>Rust 项目</h4>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">cargo fmt --check</span>
-  - <span class="str">cargo clippy</span>
-  - <span class="str">cargo test</span></div>
-    </div>
+  <p class="sd">步骤 2：如需支持 Cursor，将文件复制到 .cursor/commands/</p>
+  <div class="insight">
+    <h4>注意</h4>
+    <p>Cursor 命令没有 <code>workspace-tools:</code> 前缀。文件路径为 <code>.cursor/commands/my-command.md</code>。</p>
   </div>
 </div>
 
 <!-- SECTION 04 -->
 <div class="section">
-  <div class="section-head"><span class="sn">04</span><span class="st">执行细节</span></div>
-  <p class="sd">命令执行顺序、超时和退出码规则</p>
-  <div class="card">
-    <div class="card-head"><h3>执行顺序</h3><span class="card-badge">RULES</span></div>
-    <div class="card-body">
-      <p style="color:var(--text2);font-size:0.85rem;margin-bottom:16px">命令按配置顺序执行，第一个失败即停止后续命令。推荐顺序：快 → 慢</p>
-      <div class="spec-block"><span class="key">verify</span>:
-  - <span class="str">pnpm lint</span>        <span class="comment"># ~2 秒</span>
-  - <span class="str">pnpm typecheck</span>   <span class="comment"># ~10 秒</span>
-  - <span class="str">pnpm test:unit</span>   <span class="comment"># ~30 秒</span>
-  - <span class="str">pnpm build</span>       <span class="comment"># ~60 秒</span></div>
-    </div>
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">在 workspace-tools-local 中记录</span>
   </div>
+  <p class="sd">步骤 3：更新 workspace-tools-local/SKILL.md 记录新命令</p>
   <div class="card">
-    <div class="card-head"><h3>超时与退出码</h3><span class="card-badge">SPEC</span></div>
+    <div class="card-head"><h3>记录格式</h3><span class="card-badge">DOCS</span></div>
     <div class="card-body">
-      <table class="compare-table">
-        <thead><tr><th>项目</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td>超时</td><td>每个命令超时 120 秒。耗时长的命令建议拆分或使用更快子集</td></tr>
-          <tr><td>退出码 0</td><td class="highlight">通过</td></tr>
-          <tr><td>非零退出码</td><td class="warn">失败，Agent 继续修复</td></tr>
-        </tbody>
-      </table>
+      <div class="spec-block"><span class="comment">## Commands</span>
+
+<span class="comment">### Added Commands</span>
+
+<span class="comment">#### /workspace-tools:my-command</span>
+- <span class="key">File</span>: <span class="str">`.claude/commands/workspace-tools/my-command.md`</span>
+- <span class="key">Platform</span>: <span class="str">[ALL]</span>
+- <span class="key">Purpose</span>: <span class="str">命令用途</span>
+- <span class="key">Added</span>: <span class="str">2026-01-31</span>
+- <span class="key">Reason</span>: <span class="str">添加原因</span></div>
     </div>
   </div>
 </div>
 
 <!-- SECTION 05 -->
 <div class="section">
-  <div class="section-head"><span class="sn">05</span><span class="st">测试与故障排除</span></div>
-  <p class="sd">验证配置正确性和常见问题排查</p>
-  <div class="card">
-    <div class="card-head"><h3>手动测试</h3><span class="card-badge">TEST</span></div>
-    <div class="card-body">
-      <div class="spec-block"><span class="comment"># 手动运行所有验证命令</span>
-<span class="str">pnpm lint && pnpm typecheck && pnpm test</span>
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">示例</span>
+  </div>
+  <p class="sd">简单命令和带参数命令的实际示例</p>
 
-<span class="comment"># 全部通过后 Ralph Loop 才允许停止</span></div>
+  <div class="op-grid">
+    <div class="op-card cat-blue">
+      <h4>简单命令</h4>
+      <div class="spec-block"><span class="key">name</span>: <span class="str">check-types</span>
+<span class="key">description</span>: <span class="str">Run TypeScript type checking</span>
+---
+<span class="comment"># Check Types</span>
+运行 pnpm typecheck 并报告结果。
+
+<span class="comment">## Usage</span>
+在修改代码后运行此命令以验证类型安全。</div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-head"><h3>集成测试</h3><span class="card-badge">TEST</span></div>
-    <div class="card-body">
-      <ul class="op-list">
-        <li><span class="op-name">1</span><span class="op-desc">故意引入一个 lint 错误</span></li>
-        <li><span class="op-name">2</span><span class="op-desc">运行 check agent</span></li>
-        <li><span class="op-name">3</span><span class="op-desc">确认 Ralph Loop 阻止并显示错误</span></li>
-        <li><span class="op-name">4</span><span class="op-desc">修复问题</span></li>
-        <li><span class="op-name">5</span><span class="op-desc">确认 Ralph Loop 允许停止</span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-head"><h3>故障排除</h3><span class="card-badge">TROUBLESHOOT</span></div>
-    <div class="card-body">
-      <table class="compare-table">
-        <thead><tr><th>问题</th><th>解决方案</th></tr></thead>
-        <tbody>
-          <tr><td>命令未找到</td><td>确认命令可用：<code>which pnpm</code></td></tr>
-          <tr><td>超时问题</td><td>在 <code>ralph-loop.py</code> 中调整：<code>COMMAND_TIMEOUT = 180</code></td></tr>
-          <tr><td>临时跳过验证</td><td>注释掉对应命令：<code># - pnpm typecheck</code></td></tr>
-        </tbody>
-      </table>
+
+    <div class="op-card cat-purple">
+      <h4>带参数的命令</h4>
+      <div class="spec-block"><span class="key">name</span>: <span class="str">review-file</span>
+<span class="key">description</span>: <span class="str">Review a specific file for code quality</span>
+---
+<span class="comment"># Review File</span>
+
+<span class="comment">## Input</span>
+用户需指定要审查的文件。
+
+<span class="comment">## Workflow</span>
+1. 读取指定文件
+2. 对照相关规范检查
+3. 报告发现的问题</div>
     </div>
   </div>
 </div>
 
 <!-- SECTION 06 -->
 <div class="section">
-  <div class="section-head"><span class="sn">06</span><span class="st">检查清单</span></div>
-  <p class="sd">确保验证命令配置正确</p>
+  <div class="section-head">
+    <span class="sn">06</span>
+    <span class="st">测试与检查清单</span>
+  </div>
+  <p class="sd">确保命令正确创建并可正常使用</p>
   <div class="card">
-    <div class="card-head"><h3>完成检查</h3><span class="card-badge">CHECKLIST</span></div>
+    <div class="card-head"><h3>测试步骤</h3><span class="card-badge">TEST</span></div>
     <div class="card-body">
       <ul class="op-list">
-        <li><span class="op-name">✓</span><span class="op-desc">命令已添加到 worktree.yaml</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">命令已手动测试通过</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">顺序为快 → 慢</span></li>
-        <li><span class="op-name">✓</span><span class="op-desc">无超时问题</span></li>
+        <li><span class="op-name">运行命令</span><span class="op-desc"><code>/workspace-tools:my-command</code></span></li>
+        <li><span class="op-name">验证行为</span><span class="op-desc">是否符合描述</span></li>
+        <li><span class="op-name">边界测试</span><span class="op-desc">测试边界情况</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>检查清单</h3><span class="card-badge">CHECKLIST</span></div>
+    <div class="card-body">
+      <ul class="op-list">
+        <li><span class="op-name">✓</span><span class="op-desc">命令文件已创建，包含正确的 YAML frontmatter</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">已镜像到 Cursor（如需要）</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">已在 workspace-tools-local 中记录文档</span></li>
+        <li><span class="op-name">✓</span><span class="op-desc">已测试命令</span></li>
       </ul>
     </div>
   </div>
 </div>
 
 </div>
+
 <div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
 <script>
   mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
@@ -363,3 +425,6 @@
 </div>
 </body>
 </html>
+
+
+

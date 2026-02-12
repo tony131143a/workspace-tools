@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills 系统概览 - Workspace-Tools Reference</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+  :root {
+    --bg: #060a12; --bg-raised: #0b1120; --bg-card: #0f1628; --bg-card-alt: #0a0f1e;
+    --border: #192240; --border-focus: #2a4080;
+    --blue: #4a9eff; --cyan: #22d3ee; --purple: #a78bfa; --green: #34d399;
+    --orange: #fbbf24; --red: #f87171; --pink: #f472b6; --teal: #2dd4bf;
+    --text: #dce4f0; --text2: #8295b5; --text3: #4a5f80;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+  .hero { text-align: center; padding: 60px 32px 44px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 30% 10%, rgba(74,158,255,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 70% 90%, rgba(167,139,250,0.04) 0%, transparent 70%); }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; position: relative; background: linear-gradient(135deg, #dce4f0 20%, #4a9eff 50%, #a78bfa 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .hero p { font-size: 0.92rem; color: var(--text2); position: relative; max-width: 680px; margin: 0 auto; }
+  .container { max-width: 1340px; margin: 0 auto; padding: 48px 28px; }
+  .section { margin-bottom: 64px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .sn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 3px 10px; border-radius: 5px; }
+  .st { font-size: 1.5rem; font-weight: 700; }
+  .sd { color: var(--text2); font-size: 0.88rem; margin-bottom: 26px; max-width: 940px; border-left: 3px solid var(--border); padding-left: 16px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; transition: border-color 0.3s; }
+  .card:hover { border-color: var(--border-focus); }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-card-alt); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-size: 1rem; font-weight: 600; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .card-body { padding: 24px; }
+  .card-note { font-size: 0.8rem; color: var(--text3); margin-bottom: 18px; font-style: italic; }
+  .mermaid { display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 24px 16px; overflow-x: auto; border: 1px solid rgba(25,34,64,0.6); }
+  .mermaid svg { max-width: 100%; height: auto; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
+  .compare-table tr:hover td { background: rgba(74,158,255,0.03); }
+  .compare-table .dim { color: var(--text2); }
+  .compare-table .highlight { color: var(--green); font-weight: 500; }
+  .compare-table .warn { color: var(--orange); }
+  .insight { background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05)); border: 1px solid rgba(74,158,255,0.18); border-radius: 12px; padding: 22px 26px; margin: 24px 0; }
+  .insight h4 { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .insight p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .op-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .op-card:hover { border-color: var(--border-focus); transform: translateY(-1px); }
+  .op-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .op-card.cat-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+  .op-card.cat-pink::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+  .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-card .op-count { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(74,158,255,0.1); color: var(--blue); padding: 2px 8px; border-radius: 10px; }
+  .op-list { list-style: none; padding: 0; }
+  .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .op-name { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(34,211,238,0.06); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; min-width: 100px; }
+  .op-list .op-desc { color: var(--text2); }
+  .spec-block { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text2); line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .spec-block .key { color: var(--cyan); }
+  .spec-block .str { color: var(--green); }
+  .spec-block .num { color: var(--orange); }
+  .spec-block .comment { color: var(--text3); font-style: italic; }
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { position: relative; }
+  .nav-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: inline-block; }
+  .nav-group:hover .nav-group-label { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-width: 180px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200; }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); text-decoration: none; padding: 7px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: block; }
+  .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+  .hero { padding-top: 48px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
+    background: var(--bg-raised); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-brand {
+    display: block; padding: 20px 22px 16px; font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #4a9eff, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .sidebar-group { padding: 0; }
+  .sidebar-group-label {
+    display: block; padding: 14px 22px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .sidebar-link {
+    display: block; padding: 7px 22px 7px 32px; font-size: 0.82rem; color: var(--text2);
+    text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: var(--text); background: rgba(74,158,255,0.06); }
+  .sidebar-link.active {
+    color: var(--blue); background: rgba(74,158,255,0.08);
+    border-left-color: var(--blue); font-weight: 500;
+  }
+  .page-wrapper { margin-left: 260px; }
+  .topnav { display: none !important; }
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 12px; cursor: pointer; font-size: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .page-wrapper { margin-left: 0; }
+  }
+</style>
+</head>
+<body data-page="skills-overview">
+<button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
+  <div class="sidebar-group">
+    <a href="../index.html" class="sidebar-link active" data-page="index">首页</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">01 架构</span>
+    <a href="../01-architecture/system-overview.html" class="sidebar-link" data-page="system-overview">系统总览</a>
+    <a href="../01-architecture/file-reference.html" class="sidebar-link" data-page="file-reference">文件参考</a>
+    <a href="../01-architecture/platform-compatibility.html" class="sidebar-link" data-page="platform-compatibility">平台兼容性</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">02 核心系统</span>
+    <a href="../02-core-systems/spec-system.html" class="sidebar-link" data-page="spec-system">Spec 系统</a>
+    <a href="../02-core-systems/task-system.html" class="sidebar-link" data-page="task-system">任务系统</a>
+    <a href="../02-core-systems/workspace-system.html" class="sidebar-link" data-page="workspace-system">工作区系统</a>
+    <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">03 Skills</span>
+    <a href="../03-skills/skills-overview.html" class="sidebar-link" data-page="skills-overview">Skills 概览</a>
+    <a href="../03-skills/skill-definition.html" class="sidebar-link" data-page="skill-definition">Skill 定义与创建</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">04 自动化</span>
+    <a href="../04-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../04-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../04-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../04-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../04-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">05 自定义</span>
+    <a href="../05-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../05-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../05-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../05-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../05-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../05-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../05-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+  </div>
+</nav>
+<div class="page-wrapper">
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a href="../index.html" class="nav-link" data-page="index">首页</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 Skills</span>
+        <div class="nav-dropdown">
+          <a href="../03-skills/skills-overview.html" class="nav-link" data-page="skills-overview">Skills 概览</a>
+          <a href="../03-skills/skill-definition.html" class="nav-link" data-page="skill-definition">Skill 定义与创建</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../04-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../04-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../04-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../04-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../04-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">05 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../05-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../05-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../05-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../05-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../05-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../05-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../05-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">SKILLS</div>
+  <h1>Skills 系统概览</h1>
+  <p>Skills 是 Workspace-Tools 的知识封装层 — 将系统知识、项目定制和领域能力结构化为可复用的技能包，供 AI 助手在会话中自动加载和引用。</p>
+</div>
+
+<div class="container">
+
+<!-- ========== SECTION 01: 什么是 Skills ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">什么是 Skills</span>
+  </div>
+  <p class="sd">Skills 是 Claude Code 的原生能力扩展机制，Workspace-Tools 利用它来封装系统知识和项目定制。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Skills 的本质</h3>
+      <span class="card-badge">CONCEPT</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">Skill = 结构化的知识包，AI 助手可以在需要时自动查阅</p>
+      <table class="compare-table">
+        <thead>
+          <tr><th>维度</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>定义</td><td>一个包含 <code>SKILL.md</code> 的目录，通过 YAML frontmatter 声明元数据</td></tr>
+          <tr><td>存放位置</td><td><code>.claude/skills/{skill-name}/</code></td></tr>
+          <tr><td>触发方式</td><td>AI 根据 description 中的触发词自动匹配，或用户通过 <code>/skill-name</code> 显式调用</td></tr>
+          <tr><td>作用范围</td><td>全局 Skills 在 <code>~/.claude/skills/</code>，项目 Skills 在项目根的 <code>.claude/skills/</code></td></tr>
+          <tr><td>平台支持</td><td class="highlight">Claude Code 原生支持</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 02: 双层架构 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">双层 Skill 架构</span>
+  </div>
+  <p class="sd">Workspace-Tools 采用 Meta + Local 的双层设计，将原始系统文档与项目定制分离，确保升级安全。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>架构图</h3>
+      <span class="card-badge">ARCHITECTURE</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#1e3a5f', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#4a9eff', 'lineColor': '#4a5f80', 'fontSize': '13px'}}}%%
+graph TB
+    subgraph Global["~/.claude/skills/ (全局)"]
+        META["workspace-tools-meta/<br/>原始系统文档<br/>⚠️ 只读参考"]
+    end
+    subgraph Project["project/.claude/skills/ (项目级)"]
+        LOCAL["workspace-tools-local/<br/>项目定制记录<br/>✅ 可写"]
+        CUSTOM["dark-tech-html/<br/>领域技能包<br/>✅ 可写"]
+    end
+    META -->|"继承参考"| LOCAL
+    LOCAL -->|"同级"| CUSTOM
+    style META fill:#1a1040,stroke:#a78bfa,stroke-width:2px
+    style LOCAL fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style CUSTOM fill:#081f18,stroke:#34d399,stroke-width:2px
+      </div>
+    </div>
+  </div>
+
+  <div class="op-grid">
+    <div class="op-card cat-purple">
+      <h4>workspace-tools-meta (全局) <span class="op-count">只读</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">位置</span><span class="op-desc"><code>~/.claude/skills/workspace-tools-meta/</code></span></li>
+        <li><span class="op-name">用途</span><span class="op-desc">记录原始 Workspace-Tools 系统设计</span></li>
+        <li><span class="op-name">内容</span><span class="op-desc">SKILL.md + references/ 目录（23 个文档）</span></li>
+        <li><span class="op-name">修改规则</span><span class="op-desc">仅在 Workspace-Tools 版本升级时更新，不做项目定制</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-blue">
+      <h4>workspace-tools-local (项目级) <span class="op-count">可写</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">位置</span><span class="op-desc"><code>.claude/skills/workspace-tools-local/</code></span></li>
+        <li><span class="op-name">用途</span><span class="op-desc">记录当前项目对 Workspace-Tools 的所有定制修改</span></li>
+        <li><span class="op-name">内容</span><span class="op-desc">SKILL.md（含 Changelog、Commands Added、Hooks Changed 等）</span></li>
+        <li><span class="op-name">修改规则</span><span class="op-desc">每次修改 Workspace-Tools 都必须同步更新此文件</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>为什么要分两层？</h4>
+    <p>用户可能有多个项目，每个项目的 Workspace-Tools 定制不同。<strong>Meta Skill 保持干净</strong>作为原始参考，每个项目的 <strong>Local Skill 独立追踪</strong>自己的修改。升级时只需对比 meta-skill 与新版本的差异，不会丢失项目定制。</p>
+  </div>
+</div>
+
+<!-- ========== SECTION 03: 与其他系统的关系 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">Skills 与其他系统的关系</span>
+  </div>
+  <p class="sd">Skills 处于 Workspace-Tools 架构的最上层，通过 Commands、Agents、Hooks 向下驱动整个工作流。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>系统层次关系</h3>
+      <span class="card-badge">ARCHITECTURE</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#1e3a5f', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#4a9eff', 'lineColor': '#4a5f80', 'fontSize': '13px'}}}%%
+graph TB
+    SKILLS["Skills 层<br/>.claude/skills/*.md"]
+    CMDS["Commands 层<br/>.claude/commands/workspace-tools/*.md"]
+    AGENTS["Agents 层<br/>.claude/agents/*.md"]
+    HOOKS["Hooks 层<br/>.claude/hooks/*.py"]
+    PERSIST["持久化层<br/>.workspace-tools/workspace/ tasks/ spec/"]
+
+    SKILLS --> CMDS
+    CMDS --> AGENTS
+    AGENTS --> HOOKS
+    HOOKS --> PERSIST
+
+    style SKILLS fill:#1a1040,stroke:#a78bfa,stroke-width:2px
+    style CMDS fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style AGENTS fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style HOOKS fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style PERSIST fill:#081f18,stroke:#34d399,stroke-width:2px
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>关联详解</h3>
+      <span class="card-badge">REFERENCE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>关联系统</th><th>关系</th><th>示例</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Commands</td>
+            <td>Skills 提供知识上下文，Commands 定义用户可执行的操作</td>
+            <td><code>/workspace-tools:integrate-skill</code> 将 Skill 知识整合到 Spec</td>
+          </tr>
+          <tr>
+            <td>Agents</td>
+            <td>Skills 的知识通过 JSONL 注入到 Agent 的执行上下文</td>
+            <td>implement agent 收到 spec 文件路径列表</td>
+          </tr>
+          <tr>
+            <td>Hooks</td>
+            <td>Hooks 自动读取 Skill 配置，在合适时机注入上下文</td>
+            <td>SessionStart hook 注入 workflow + guidelines</td>
+          </tr>
+          <tr>
+            <td>Specs</td>
+            <td>Skills 可以通过 <code>/workspace-tools:integrate-skill</code> 将知识沉淀到 Spec</td>
+            <td>将外部 Skill 的最佳实践写入 <code>.workspace-tools/spec/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 04: 现有 Skills 清单 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">现有 Skills 清单</span>
+  </div>
+  <p class="sd">Workspace-Tools 项目中已定义的所有 Skills 及其用途。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-purple">
+      <h4>workspace-tools-meta <span class="op-count">全局 · 只读</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">类型</span><span class="op-desc">Meta Skill — 原始系统文档</span></li>
+        <li><span class="op-name">版本</span><span class="op-desc">Workspace-Tools CLI 0.3.0-beta.5</span></li>
+        <li><span class="op-name">触发</span><span class="op-desc">理解架构、定制工作流、添加 commands/agents/hooks、排障</span></li>
+        <li><span class="op-name">文档量</span><span class="op-desc">SKILL.md + references/ 下 23 个 markdown 文件</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-green">
+      <h4>dark-tech-html <span class="op-count">项目级</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">类型</span><span class="op-desc">领域 Skill — HTML 页面构建器</span></li>
+        <li><span class="op-name">触发</span><span class="op-desc">"create HTML page"、"generate tech doc page"、"build a dark-theme HTML"</span></li>
+        <li><span class="op-name">内容</span><span class="op-desc">SKILL.md（设计系统规范）+ assets/template.html（模板）</span></li>
+        <li><span class="op-name">用途</span><span class="op-desc">生成深色科技风格的单文件 HTML 页面</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 05: 自迭代协议 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">自迭代协议</span>
+  </div>
+  <p class="sd">每次修改 Workspace-Tools 时，必须遵循自迭代协议，确保所有定制都被记录。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>协议流程</h3>
+      <span class="card-badge">PROTOCOL</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#1e3a5f', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#4a9eff', 'lineColor': '#4a5f80', 'fontSize': '13px'}}}%%
+graph LR
+    A["检查 workspace-tools-local<br/>是否存在"] --> B{存在?}
+    B -->|否| C["创建 workspace-tools-local<br/>SKILL.md"]
+    B -->|是| D["读取现有记录"]
+    C --> D
+    D --> E["执行修改"]
+    E --> F["更新 workspace-tools-local<br/>记录变更"]
+    F --> G["永不修改<br/>workspace-tools-meta"]
+
+    style A fill:#1e3a5f,stroke:#4a9eff,stroke-width:2px
+    style B fill:#1a1040,stroke:#a78bfa,stroke-width:2px
+    style G fill:#081f18,stroke:#34d399,stroke-width:2px
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>记录格式示例</h3>
+      <span class="card-badge">EXAMPLE</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment">// workspace-tools-local/SKILL.md 中的变更记录</span>
+
+<span class="key">### Commands Added</span>
+
+<span class="key">#### /workspace-tools:my-command</span>
+- <span class="str">File</span>: .claude/commands/workspace-tools/my-command.md
+- <span class="str">Purpose</span>: 自定义质量检查命令
+- <span class="str">Added</span>: <span class="num">2026-01-31</span>
+- <span class="str">Why</span>: 项目需要额外的代码审查步骤
+
+<span class="key">### Hooks Changed</span>
+
+<span class="key">#### inject-subagent-context.py</span>
+- <span class="str">Change</span>: 添加 my-agent 类型支持
+- <span class="str">Lines</span>: <span class="num">45-67</span>
+- <span class="str">Date</span>: <span class="num">2026-01-31</span></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>核心原则</h4>
+    <p><strong>Meta Skill 只读，Local Skill 可写。</strong>所有项目定制都记录在 workspace-tools-local 中，这样升级 Workspace-Tools 时只需对比 meta-skill 差异，不会丢失任何定制。</p>
+  </div>
+</div>
+
+<!-- ========== SECTION 06: workspace-tools-meta 参考文档结构 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">06</span>
+    <span class="st">workspace-tools-meta 参考文档结构</span>
+  </div>
+  <p class="sd">Meta Skill 内置了完整的参考文档体系，按平台兼容性和用途分类。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-blue">
+      <h4>core/ — 全平台通用 <span class="op-count">6 files</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">overview.md</span><span class="op-desc">核心系统介绍</span></li>
+        <li><span class="op-name">files.md</span><span class="op-desc">.workspace-tools/ 所有文件用途</span></li>
+        <li><span class="op-name">workspace.md</span><span class="op-desc">工作区系统、日志、开发者身份</span></li>
+        <li><span class="op-name">tasks.md</span><span class="op-desc">任务系统、JSONL 上下文文件</span></li>
+        <li><span class="op-name">specs.md</span><span class="op-desc">Spec 系统、规范组织</span></li>
+        <li><span class="op-name">scripts.md</span><span class="op-desc">平台无关脚本</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-cyan">
+      <h4>claude-code/ — Claude Code 专属 <span class="op-count">7 files</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">overview.md</span><span class="op-desc">Claude Code 功能介绍</span></li>
+        <li><span class="op-name">hooks.md</span><span class="op-desc">Hook 系统、上下文注入</span></li>
+        <li><span class="op-name">agents.md</span><span class="op-desc">Agent 类型、调用方式</span></li>
+        <li><span class="op-name">ralph-loop.md</span><span class="op-desc">质量门禁机制</span></li>
+        <li><span class="op-name">multi-session.md</span><span class="op-desc">并行 worktree 会话</span></li>
+        <li><span class="op-name">worktree-config.md</span><span class="op-desc">worktree.yaml 配置</span></li>
+        <li><span class="op-name">scripts.md</span><span class="op-desc">Claude Code 专属脚本</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-orange">
+      <h4>how-to-modify/ — 定制指南 <span class="op-count">7 files</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">overview.md</span><span class="op-desc">修改快速参考</span></li>
+        <li><span class="op-name">add-command.md</span><span class="op-desc">添加 Slash Command</span></li>
+        <li><span class="op-name">add-agent.md</span><span class="op-desc">添加 Agent 类型</span></li>
+        <li><span class="op-name">add-spec.md</span><span class="op-desc">添加 Spec 类别</span></li>
+        <li><span class="op-name">add-phase.md</span><span class="op-desc">添加工作流阶段</span></li>
+        <li><span class="op-name">modify-hook.md</span><span class="op-desc">修改 Hook 行为</span></li>
+        <li><span class="op-name">change-verify.md</span><span class="op-desc">修改验证命令</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-pink">
+      <h4>meta/ — 文档模板 <span class="op-count">3 files</span></h4>
+      <ul class="op-list">
+        <li><span class="op-name">platform-compatibility.md</span><span class="op-desc">平台支持矩阵</span></li>
+        <li><span class="op-name">self-iteration-guide.md</span><span class="op-desc">自迭代文档指南</span></li>
+        <li><span class="op-name">workspace-tools-local-template.md</span><span class="op-desc">项目 Skill 模板</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true, theme: 'dark', securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 35 }
+  });
+  const p = document.body.dataset.page;
+  document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
+</script>
+</div>
+</body>
+</html>
+
+
+

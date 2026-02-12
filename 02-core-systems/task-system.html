@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务系统 - Workspace-Tools Reference</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+  :root {
+    --bg: #060a12; --bg-raised: #0b1120; --bg-card: #0f1628; --bg-card-alt: #0a0f1e;
+    --border: #192240; --border-focus: #2a4080;
+    --blue: #4a9eff; --cyan: #22d3ee; --purple: #a78bfa; --green: #34d399;
+    --orange: #fbbf24; --red: #f87171; --pink: #f472b6; --teal: #2dd4bf;
+    --text: #dce4f0; --text2: #8295b5; --text3: #4a5f80;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+  .hero { text-align: center; padding: 60px 32px 44px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 30% 10%, rgba(74,158,255,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 70% 90%, rgba(167,139,250,0.04) 0%, transparent 70%); }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; position: relative; background: linear-gradient(135deg, #dce4f0 20%, #4a9eff 50%, #a78bfa 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .hero p { font-size: 0.92rem; color: var(--text2); position: relative; max-width: 680px; margin: 0 auto; }
+  .container { max-width: 1340px; margin: 0 auto; padding: 48px 28px; }
+  .section { margin-bottom: 64px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .sn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 3px 10px; border-radius: 5px; }
+  .st { font-size: 1.5rem; font-weight: 700; }
+  .sd { color: var(--text2); font-size: 0.88rem; margin-bottom: 26px; max-width: 940px; border-left: 3px solid var(--border); padding-left: 16px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; transition: border-color 0.3s; }
+  .card:hover { border-color: var(--border-focus); }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-card-alt); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-size: 1rem; font-weight: 600; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .card-body { padding: 24px; }
+  .card-note { font-size: 0.8rem; color: var(--text3); margin-bottom: 18px; font-style: italic; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
+  .compare-table tr:hover td { background: rgba(74,158,255,0.03); }
+  .compare-table .dim { color: var(--text2); }
+  .compare-table .highlight { color: var(--green); font-weight: 500; }
+  .compare-table .warn { color: var(--orange); }
+  .insight { background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05)); border: 1px solid rgba(74,158,255,0.18); border-radius: 12px; padding: 22px 26px; margin: 24px 0; }
+  .insight h4 { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .insight p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .op-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .op-card:hover { border-color: var(--border-focus); transform: translateY(-1px); }
+  .op-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-card .op-count { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(74,158,255,0.1); color: var(--blue); padding: 2px 8px; border-radius: 10px; }
+  .op-list { list-style: none; padding: 0; }
+  .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .op-name { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(34,211,238,0.06); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; min-width: 100px; }
+  .op-list .op-desc { color: var(--text2); }
+  .spec-block { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text2); line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .spec-block .key { color: var(--cyan); }
+  .spec-block .str { color: var(--green); }
+  .spec-block .num { color: var(--orange); }
+  .spec-block .comment { color: var(--text3); font-style: italic; }
+  .mermaid { display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 24px 16px; overflow-x: auto; border: 1px solid rgba(25,34,64,0.6); }
+  .mermaid svg { max-width: 100%; height: auto; }
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--blue); text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { position: relative; }
+  .nav-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: inline-block; }
+  .nav-group:hover .nav-group-label { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-width: 180px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200; }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); text-decoration: none; padding: 7px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: block; }
+  .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+  .hero { padding-top: 48px; }
+
+  /* ============================================
+     SIDEBAR NAVIGATION
+     ============================================ */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
+    background: var(--bg-raised); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-brand {
+    display: block; padding: 20px 22px 16px; font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #4a9eff, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .sidebar-group { padding: 0; }
+  .sidebar-group-label {
+    display: block; padding: 14px 22px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .sidebar-link {
+    display: block; padding: 7px 22px 7px 32px; font-size: 0.82rem; color: var(--text2);
+    text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: var(--text); background: rgba(74,158,255,0.06); }
+  .sidebar-link.active {
+    color: var(--blue); background: rgba(74,158,255,0.08);
+    border-left-color: var(--blue); font-weight: 500;
+  }
+  /* Push main content right */
+  .page-wrapper { margin-left: 260px; }
+  /* Hide old topnav */
+  .topnav { display: none !important; }
+  /* Mobile toggle */
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 12px; cursor: pointer; font-size: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .page-wrapper { margin-left: 0; }
+  }
+
+</style>
+</head>
+<body data-page="task-system">
+<button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
+  <div class="sidebar-group">
+    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">01 架构</span>
+    <a href="../01-architecture/system-overview.html" class="sidebar-link" data-page="system-overview">系统总览</a>
+    <a href="../01-architecture/file-reference.html" class="sidebar-link" data-page="file-reference">文件参考</a>
+    <a href="../01-architecture/platform-compatibility.html" class="sidebar-link" data-page="platform-compatibility">平台兼容性</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">02 核心系统</span>
+    <a href="../02-core-systems/spec-system.html" class="sidebar-link" data-page="spec-system">Spec 系统</a>
+    <a href="../02-core-systems/task-system.html" class="sidebar-link active" data-page="task-system">任务系统</a>
+    <a href="../02-core-systems/workspace-system.html" class="sidebar-link" data-page="workspace-system">工作区系统</a>
+    <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">03 自动化</span>
+    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">04 自定义</span>
+    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+  </div>
+</nav>
+<div class="page-wrapper">
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group"><a href="../index.html" class="nav-link" data-page="index">首页</a></div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">CORE SYSTEMS</div>
+  <h1>任务系统</h1>
+  <p>基于阶段的工作项跟踪与执行系统。</p>
+</div>
+
+<div class="container">
+
+<!-- Section 01: 目录结构 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">目录结构</span>
+  </div>
+  <p class="sd">任务以独立目录组织，包含元数据、需求文档和上下文文件。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>任务目录布局</h3>
+      <span class="card-badge">STRUCTURE</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment"># .workspace-tools/tasks/</span>
+├── <span class="key">{MM-DD-slug-assignee}/</span>      <span class="comment"># 活跃任务目录</span>
+│   ├── <span class="str">task.json</span>               <span class="comment"># 元数据、阶段、分支</span>
+│   ├── <span class="str">prd.md</span>                  <span class="comment"># 需求文档</span>
+│   ├── <span class="str">info.md</span>                 <span class="comment"># 补充上下文（可选）</span>
+│   ├── <span class="str">implement.jsonl</span>         <span class="comment"># 开发阶段上下文</span>
+│   ├── <span class="str">check.jsonl</span>             <span class="comment"># 检查阶段上下文</span>
+│   └── <span class="str">debug.jsonl</span>             <span class="comment"># 调试阶段上下文</span>
+│
+└── <span class="key">archive/</span>                    <span class="comment"># 已完成任务归档</span>
+    └── {YYYY-MM}/
+        └── {task-dir}/</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>命名格式</h4>
+    <p>格式：<code>{MM-DD}-{slug}-{assignee}</code>。示例：<code>01-31-add-login-taosu</code>、<code>02-01-fix-api-bug-cursor-agent</code></p>
+  </div>
+</div>
+<!-- Section 02: task.json -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">task.json</span>
+  </div>
+  <p class="sd">任务元数据与工作流配置。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>task.json 示例</h3>
+      <span class="card-badge">JSON</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block">{
+  <span class="key">"name"</span>: <span class="str">"Add user login"</span>,
+  <span class="key">"slug"</span>: <span class="str">"add-login"</span>,
+  <span class="key">"created"</span>: <span class="str">"2026-01-31T10:30:00"</span>,
+  <span class="key">"assignee"</span>: <span class="str">"taosu"</span>,
+  <span class="key">"status"</span>: <span class="str">"active"</span>,
+  <span class="key">"dev_type"</span>: <span class="str">"fullstack"</span>,
+  <span class="key">"scope"</span>: [<span class="str">"frontend"</span>, <span class="str">"backend"</span>],
+  <span class="key">"branch"</span>: <span class="str">"feature/add-login"</span>,
+  <span class="key">"base_branch"</span>: <span class="str">"main"</span>,
+  <span class="key">"current_phase"</span>: <span class="num">1</span>,
+  <span class="key">"next_action"</span>: [
+    {<span class="key">"phase"</span>: <span class="num">1</span>, <span class="key">"action"</span>: <span class="str">"implement"</span>},
+    {<span class="key">"phase"</span>: <span class="num">2</span>, <span class="key">"action"</span>: <span class="str">"check"</span>},
+    {<span class="key">"phase"</span>: <span class="num">3</span>, <span class="key">"action"</span>: <span class="str">"finish"</span>}
+  ]
+}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>字段说明</h3>
+      <span class="card-badge">REFERENCE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>name</code></td><td>string</td><td>可读的任务名称</td></tr>
+          <tr><td><code>slug</code></td><td>string</td><td>URL 安全标识符</td></tr>
+          <tr><td><code>created</code></td><td>ISO 日期</td><td>创建时间戳</td></tr>
+          <tr><td><code>assignee</code></td><td>string</td><td>负责人</td></tr>
+          <tr><td><code>status</code></td><td>string</td><td class="highlight">active、paused、completed</td></tr>
+          <tr><td><code>dev_type</code></td><td>string</td><td class="highlight">frontend、backend、fullstack</td></tr>
+          <tr><td><code>scope</code></td><td>array</td><td>影响范围</td></tr>
+          <tr><td><code>branch</code></td><td>string</td><td>Git 分支名</td></tr>
+          <tr><td><code>base_branch</code></td><td>string</td><td>合并目标分支</td></tr>
+          <tr><td><code>current_phase</code></td><td>number</td><td>当前工作流阶段</td></tr>
+          <tr><td><code>next_action</code></td><td>array</td><td>工作流阶段列表</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Section 03: prd.md & JSONL -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">prd.md 与 JSONL 上下文文件</span>
+  </div>
+  <p class="sd">需求文档定义目标，JSONL 文件为每个阶段注入上下文。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>prd.md 内容</h3>
+      <span class="card-badge">PRD</span>
+    </div>
+    <div class="card-body">
+      <ul class="op-list">
+        <li><span class="op-name">概述</span><span class="op-desc">功能简述</span></li>
+        <li><span class="op-name">需求</span><span class="op-desc">具体需求列表</span></li>
+        <li><span class="op-name">验收标准</span><span class="op-desc">可验证的完成条件</span></li>
+        <li><span class="op-name">技术说明</span><span class="op-desc">实现参考与约束</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>JSONL 格式</h3>
+      <span class="card-badge">JSONL</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block">{<span class="key">"file"</span>: <span class="str">".workspace-tools/spec/backend/index.md"</span>, <span class="key">"reason"</span>: <span class="str">"后端规范"</span>}
+{<span class="key">"file"</span>: <span class="str">"src/services/auth.ts"</span>, <span class="key">"reason"</span>: <span class="str">"现有认证服务"</span>}
+{<span class="key">"file"</span>: <span class="str">".workspace-tools/tasks/01-31-add-login/prd.md"</span>, <span class="key">"reason"</span>: <span class="str">"需求文档"</span>}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>JSONL 文件用途</h3>
+      <span class="card-badge">REFERENCE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>文件</th><th>阶段</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>implement.jsonl</code></td><td class="highlight">implement</td><td>开发规范、需遵循的模式</td></tr>
+          <tr><td><code>check.jsonl</code></td><td class="highlight">check</td><td>质量标准、审查规范</td></tr>
+          <tr><td><code>debug.jsonl</code></td><td class="highlight">debug</td><td>调试上下文、错误报告</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- Section 04: 当前任务指针 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">当前任务指针</span>
+  </div>
+  <p class="sd"><code>.workspace-tools/.current-task</code> 文件指向当前活跃的任务目录。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>指针文件内容</h3>
+      <span class="card-badge">FILE</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="str">.workspace-tools/tasks/01-31-add-login-taosu</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>操作命令</h3>
+      <span class="card-badge">CLI</span>
+    </div>
+    <div class="card-body">
+      <ul class="op-list">
+        <li><span class="op-name">设置任务</span><span class="op-desc"><code>python3 .workspace-tools/scripts/task.py start &lt;task-dir&gt;</code></span></li>
+        <li><span class="op-name">清除任务</span><span class="op-desc"><code>python3 .workspace-tools/scripts/task.py stop</code></span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Section 05: Task CLI 命令 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">Task CLI 命令</span>
+  </div>
+  <p class="sd">所有命令通过 <code>python3 .workspace-tools/scripts/task.py</code> 调用。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>命令参考</h3>
+      <span class="card-badge">CLI</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>命令</th><th>用法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>创建任务</td><td><code>task.py create "任务名称" --slug task-slug</code></td></tr>
+          <tr><td>列出任务</td><td><code>task.py list</code></td></tr>
+          <tr><td>启动任务</td><td><code>task.py start &lt;task-dir&gt;</code></td></tr>
+          <tr><td>停止任务</td><td><code>task.py stop</code></td></tr>
+          <tr><td>初始化上下文</td><td><code>task.py init-context &lt;task-dir&gt; &lt;dev-type&gt;</code></td></tr>
+          <tr><td>设置分支</td><td><code>task.py set-branch &lt;branch-name&gt;</code></td></tr>
+          <tr><td>归档任务</td><td><code>task.py archive &lt;task-dir&gt;</code></td></tr>
+          <tr><td>查看归档</td><td><code>task.py list-archive</code></td></tr>
+        </tbody>
+      </table>
+      <p class="card-note">dev-type 可选值：frontend、backend、fullstack</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 06: 工作流阶段 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">06</span>
+    <span class="st">工作流阶段</span>
+  </div>
+  <p class="sd">标准阶段流程与自定义阶段配置。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>标准阶段流程</h3>
+      <span class="card-badge">FLOW</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">implement</span> → <span class="key">check</span> → <span class="key">finish</span> → <span class="key">create-pr</span>
+  <span class="comment">编写代码    审查修复   最终验证   创建 PR（仅多会话模式）</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>自定义阶段</h3>
+      <span class="card-badge">CONFIG</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">修改 task.json 中的 next_action 字段即可自定义阶段</p>
+      <div class="spec-block"><span class="key">"next_action"</span>: [
+  {<span class="key">"phase"</span>: <span class="num">1</span>, <span class="key">"action"</span>: <span class="str">"research"</span>},
+  {<span class="key">"phase"</span>: <span class="num">2</span>, <span class="key">"action"</span>: <span class="str">"implement"</span>},
+  {<span class="key">"phase"</span>: <span class="num">3</span>, <span class="key">"action"</span>: <span class="str">"check"</span>}
+]</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 07: 最佳实践 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">07</span>
+    <span class="st">最佳实践</span>
+  </div>
+  <p class="sd">高效使用任务系统的关键原则。</p>
+
+  <div class="insight">
+    <h4>核心原则</h4>
+    <p>一次一个任务 — 通过 .current-task 保持专注。清晰的 PRD — 编写具体、可测试的需求。相关上下文 — JSONL 中只包含必要文件。及时归档 — 完成后归档，保持任务目录整洁。</p>
+  </div>
+</div>
+</div>
+
+<div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' } });
+  const p = document.body.dataset.page;
+  document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统全景 - Workspace-Tools Reference</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --bg: #060a12;
+    --bg-raised: #0b1120;
+    --bg-card: #0f1628;
+    --bg-card-alt: #0a0f1e;
+    --border: #192240;
+    --border-focus: #2a4080;
+    --blue: #4a9eff;
+    --cyan: #22d3ee;
+    --purple: #a78bfa;
+    --green: #34d399;
+    --orange: #fbbf24;
+    --red: #f87171;
+    --pink: #f472b6;
+    --teal: #2dd4bf;
+    --text: #dce4f0;
+    --text2: #8295b5;
+    --text3: #4a5f80;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+
+  .hero { text-align: center; padding: 60px 32px 44px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 30% 10%, rgba(74,158,255,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 70% 90%, rgba(167,139,250,0.04) 0%, transparent 70%); }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; position: relative; background: linear-gradient(135deg, #dce4f0 20%, #4a9eff 50%, #a78bfa 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .hero p { font-size: 0.92rem; color: var(--text2); position: relative; max-width: 680px; margin: 0 auto; }
+
+  .container { max-width: 1340px; margin: 0 auto; padding: 48px 28px; }
+  .section { margin-bottom: 64px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .sn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 3px 10px; border-radius: 5px; }
+  .st { font-size: 1.5rem; font-weight: 700; }
+  .sd { color: var(--text2); font-size: 0.88rem; margin-bottom: 26px; max-width: 940px; border-left: 3px solid var(--border); padding-left: 16px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; transition: border-color 0.3s; }
+  .card:hover { border-color: var(--border-focus); }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-card-alt); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-size: 1rem; font-weight: 600; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .card-body { padding: 24px; }
+  .card-note { font-size: 0.8rem; color: var(--text3); margin-bottom: 18px; font-style: italic; }
+
+  .mermaid { display: flex; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 24px 16px; overflow-x: auto; border: 1px solid rgba(25,34,64,0.6); }
+  .mermaid svg { max-width: 100%; height: auto; }
+
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
+  .compare-table tr:hover td { background: rgba(74,158,255,0.03); }
+  .compare-table .dim { color: var(--text2); }
+  .compare-table .highlight { color: var(--green); font-weight: 500; }
+  .compare-table .warn { color: var(--orange); }
+
+  .insight { background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05)); border: 1px solid rgba(74,158,255,0.18); border-radius: 12px; padding: 22px 26px; margin: 24px 0; }
+  .insight h4 { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .insight p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .op-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .op-card:hover { border-color: var(--border-focus); transform: translateY(-1px); }
+  .op-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .op-card.cat-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+  .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-card .op-count { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(74,158,255,0.1); color: var(--blue); padding: 2px 8px; border-radius: 10px; }
+
+  .op-list { list-style: none; padding: 0; }
+  .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .op-name { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(34,211,238,0.06); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; min-width: 100px; }
+  .op-list .op-desc { color: var(--text2); }
+  .spec-block { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text2); line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .spec-block .key { color: var(--cyan); }
+  .spec-block .str { color: var(--green); }
+  .spec-block .num { color: var(--orange); }
+  .spec-block .comment { color: var(--text3); font-style: italic; }
+
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+
+  .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { position: relative; }
+  .nav-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: inline-block; }
+  .nav-group:hover .nav-group-label { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-width: 180px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200; }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); text-decoration: none; padding: 7px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: block; }
+  .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+  .hero { padding-top: 48px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ============================================
+     SIDEBAR NAVIGATION
+     ============================================ */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
+    background: var(--bg-raised); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-brand {
+    display: block; padding: 20px 22px 16px; font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #4a9eff, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .sidebar-group { padding: 0; }
+  .sidebar-group-label {
+    display: block; padding: 14px 22px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .sidebar-link {
+    display: block; padding: 7px 22px 7px 32px; font-size: 0.82rem; color: var(--text2);
+    text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: var(--text); background: rgba(74,158,255,0.06); }
+  .sidebar-link.active {
+    color: var(--blue); background: rgba(74,158,255,0.08);
+    border-left-color: var(--blue); font-weight: 500;
+  }
+  /* Push main content right */
+  .page-wrapper { margin-left: 260px; }
+  /* Hide old topnav */
+  .topnav { display: none !important; }
+  /* Mobile toggle */
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 12px; cursor: pointer; font-size: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .page-wrapper { margin-left: 0; }
+  }
+
+</style>
+</head>
+<body data-page="system-overview">
+<button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
+  <div class="sidebar-group">
+    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">01 架构</span>
+    <a href="../01-architecture/system-overview.html" class="sidebar-link active" data-page="system-overview">系统总览</a>
+    <a href="../01-architecture/file-reference.html" class="sidebar-link" data-page="file-reference">文件参考</a>
+    <a href="../01-architecture/platform-compatibility.html" class="sidebar-link" data-page="platform-compatibility">平台兼容性</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">02 核心系统</span>
+    <a href="../02-core-systems/spec-system.html" class="sidebar-link" data-page="spec-system">Spec 系统</a>
+    <a href="../02-core-systems/task-system.html" class="sidebar-link" data-page="task-system">任务系统</a>
+    <a href="../02-core-systems/workspace-system.html" class="sidebar-link" data-page="workspace-system">工作区系统</a>
+    <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">03 自动化</span>
+    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">04 自定义</span>
+    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+  </div>
+</nav>
+<div class="page-wrapper">
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a href="../index.html" class="nav-link" data-page="index">首页</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">ARCHITECTURE</div>
+  <h1>Workspace-Tools 系统全景</h1>
+  <p>Workspace-Tools 是一套基于文件的 AI 编码工作流框架。核心系统可移植到任何平台，Claude Code 集成层通过 Hook 机制提供自动化增强。</p>
+</div>
+
+<div class="container">
+<!-- Section 01: 架构总览 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">架构总览</span>
+  </div>
+  <p class="sd">三层结构自上而下：Hook 层捕获生命周期事件 → Agent 层执行专项任务 → 核心系统层提供文件存储。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>三层架构图</h3>
+      <span class="card-badge">ARCHITECTURE</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│                    CLAUDE CODE 集成层 (Hook 层)                      │</span>
+<span class="comment">│                                                                      │</span>
+<span class="comment">│</span>  <span class="key">SessionStart</span>        <span class="key">PreToolUse</span>         <span class="key">SubagentStop</span>
+<span class="comment">│</span>       │                  │                   │
+<span class="comment">│</span>       ▼                  ▼                   ▼
+<span class="comment">│</span>  <span class="str">session-start.py</span>   <span class="str">inject-context.py</span>  <span class="str">ralph-loop.py</span>
+<span class="comment">│</span>
+<span class="comment">│ ──────────────────────────────────────────────────────────────────── │</span>
+<span class="comment">│</span>
+<span class="comment">│</span>  <span class="key">Agent 层</span> (Claude Code 专属)
+<span class="comment">│</span>  <span class="str">dispatch</span> → <span class="str">implement</span> → <span class="str">check</span> → <span class="str">debug</span> → <span class="str">research</span> → <span class="str">plan</span>
+<span class="comment">│</span>  (编排)     (编码)      (审查)   (修复)   (查找)     (评估)
+<span class="comment">│</span>
+<span class="comment">│ ──────────────────────────────────────────────────────────────────── │</span>
+<span class="comment">│</span>
+<span class="comment">│</span>  <span class="key">核心系统层</span> (基于文件，全平台通用)
+<span class="comment">│</span>  <span class="str">Workspace</span> │ <span class="str">Tasks</span> │ <span class="str">Specs</span> │ <span class="str">Commands</span> │ <span class="str">Scripts</span>
+<span class="comment">│</span>
+<span class="comment">└─────────────────────────────────────────────────────────────────────┘</span></div>
+    </div>
+  </div>
+</div>
+<!-- Section 02: 核心系统 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">核心系统（全平台通用）</span>
+  </div>
+  <p class="sd">所有核心系统均为纯文件结构，无需特殊运行时，可在任何 AI 编码环境中读写。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>核心系统一览</h3>
+      <span class="card-badge">CORE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>系统</th>
+            <th>用途</th>
+            <th>文件路径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Workspace</td>
+            <td>会话追踪、开发日志</td>
+            <td class="dim"><code>.workspace-tools/workspace/</code></td>
+          </tr>
+          <tr>
+            <td>Tasks</td>
+            <td>工作项追踪</td>
+            <td class="dim"><code>.workspace-tools/tasks/</code></td>
+          </tr>
+          <tr>
+            <td>Specs</td>
+            <td>编码规范</td>
+            <td class="dim"><code>.workspace-tools/spec/</code></td>
+          </tr>
+          <tr>
+            <td>Commands</td>
+            <td>斜杠命令提示词</td>
+            <td class="dim"><code>.claude/commands/</code></td>
+          </tr>
+          <tr>
+            <td>Scripts</td>
+            <td>自动化脚本</td>
+            <td class="dim"><code>.workspace-tools/scripts/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>平台适配</h3>
+      <span class="card-badge">PLATFORM</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>集成方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude Code</td>
+            <td class="highlight">通过 Hook 集成自动工作，无需手动操作</td>
+          </tr>
+          <tr>
+            <td>Cursor</td>
+            <td>需在会话开始时手动读取 workflow.md、相关 Specs 等文件</td>
+          </tr>
+          <tr>
+            <td>其他平台</td>
+            <td class="dim">与 Cursor 相同，手动读取文件</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- Section 03: Claude Code 专属功能 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">Claude Code 专属功能</span>
+  </div>
+  <p class="sd">以下功能依赖 Claude Code 的独有能力，不适用于其他平台。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-blue">
+      <h4>Hook 系统 <span class="op-count">3 hooks</span></h4>
+      <ul class="op-list">
+        <li>
+          <span class="op-name">SessionStart</span>
+          <span class="op-desc">会话启动时注入工作流上下文</span>
+        </li>
+        <li>
+          <span class="op-name">PreToolUse:Task</span>
+          <span class="op-desc">Subagent 调用前通过 JSONL 注入 Specs</span>
+        </li>
+        <li>
+          <span class="op-name">SubagentStop:check</span>
+          <span class="op-desc">Check Agent 停止时触发 Ralph Loop 质量门禁</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="op-card cat-purple">
+      <h4>Agent 系统 <span class="op-count">6 agents</span></h4>
+      <ul class="op-list">
+        <li>
+          <span class="op-name">dispatch</span>
+          <span class="op-desc">编排整体流水线</span>
+        </li>
+        <li>
+          <span class="op-name">implement</span>
+          <span class="op-desc">编写代码</span>
+        </li>
+        <li>
+          <span class="op-name">check</span>
+          <span class="op-desc">审查代码并自修复</span>
+        </li>
+        <li>
+          <span class="op-name">debug</span>
+          <span class="op-desc">定位和修复问题</span>
+        </li>
+        <li>
+          <span class="op-name">research</span>
+          <span class="op-desc">查找代码模式和参考</span>
+        </li>
+        <li>
+          <span class="op-name">plan</span>
+          <span class="op-desc">评估需求、制定方案</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="op-card cat-green">
+      <h4>CLI 功能 <span class="op-count">5 commands</span></h4>
+      <ul class="op-list">
+        <li>
+          <span class="op-name">--agent</span>
+          <span class="op-desc">加载 Agent 定义</span>
+        </li>
+        <li>
+          <span class="op-name">--resume</span>
+          <span class="op-desc">会话恢复与持久化</span>
+        </li>
+        <li>
+          <span class="op-name">-p</span>
+          <span class="op-desc">打印模式（非交互）</span>
+        </li>
+        <li>
+          <span class="op-name">--dangerously-skip-permissions</span>
+          <span class="op-desc">自动化模式</span>
+        </li>
+        <li>
+          <span class="op-name">--output-format</span>
+          <span class="op-desc">机器可读输出 (stream-json)</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- Section 04: Ralph Loop & Multi-Session -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">Ralph Loop 与 Multi-Session</span>
+  </div>
+  <p class="sd">质量强制执行机制与并行隔离会话。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Ralph Loop</h3>
+      <span class="card-badge">QUALITY</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">Check Agent 的质量强制执行机制</p>
+      <ul class="op-list">
+        <li>
+          <span class="op-name">Step 1</span>
+          <span class="op-desc">Check Agent 停止时，自动运行验证命令</span>
+        </li>
+        <li>
+          <span class="op-name">Step 2</span>
+          <span class="op-desc">全部验证通过才允许 Agent 停止</span>
+        </li>
+        <li>
+          <span class="op-name">Step 3</span>
+          <span class="op-desc">未通过则重新进入修复循环</span>
+        </li>
+        <li>
+          <span class="op-name">Limits</span>
+          <span class="op-desc">最多 5 次迭代，30 分钟超时</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Multi-Session</h3>
+      <span class="card-badge">PARALLEL</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">基于 Git worktree 的并行隔离会话</p>
+      <ul class="op-list">
+        <li>
+          <span class="op-name">隔离</span>
+          <span class="op-desc">每个会话运行在独立的 worktree 中</span>
+        </li>
+        <li>
+          <span class="op-name">独立分支</span>
+          <span class="op-desc">拥有独立分支和独立 Claude 进程</span>
+        </li>
+        <li>
+          <span class="op-name">PR 支持</span>
+          <span class="op-desc">支持自动创建 Pull Request</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Section 05: 数据流示意 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">数据流示意</span>
+  </div>
+  <p class="sd">从会话启动到任务完成的完整数据流。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>端到端数据流</h3>
+      <span class="card-badge">FLOW</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">会话启动</span>
+  │
+  ▼
+<span class="str">SessionStart Hook</span> → session-start.py → <span class="comment">注入工作流上下文</span>
+  │
+  ▼
+<span class="key">用户下达任务</span> → dispatch Agent 编排
+  │
+  ├─→ <span class="str">implement Agent</span> 编码
+  │     │
+  │     ▼
+  │   <span class="str">PreToolUse Hook</span> → inject-context.py → <span class="comment">注入 Specs (JSONL)</span>
+  │
+  ├─→ <span class="str">check Agent</span> 审查
+  │     │
+  │     ▼
+  │   <span class="str">SubagentStop Hook</span> → ralph-loop.py → <span class="comment">验证命令</span>
+  │     │                                    │
+  │     │    ┌──────────────────────────────┘
+  │     │    │ <span class="warn">未通过? 重试 (最多5次)</span>
+  │     │    └──────────────────────────────→ <span class="highlight">通过 ✓</span>
+  │
+  ├─→ <span class="str">debug Agent</span> 修复
+  └─→ <span class="str">research Agent</span> 查找参考</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>验证 Claude Code 环境</h4>
+    <p>运行 <code>claude --version</code> 检查 Claude Code 是否安装，运行 <code>cat .claude/settings.json | grep -A 5 '"hooks"'</code> 验证 Hook 配置。若 Hook 未配置，Claude Code 专属功能将不可用，但核心系统仍可手动使用。</p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 35 }
+  });
+  const p = document.body.dataset.page;
+  document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
+</script>
+</div>
+</body>
+</html>

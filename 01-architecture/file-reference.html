@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文件参考 - Workspace-Tools Reference</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+  :root { --bg: #060a12; --bg-raised: #0b1120; --bg-card: #0f1628; --bg-card-alt: #0a0f1e; --border: #192240; --border-focus: #2a4080; --blue: #4a9eff; --cyan: #22d3ee; --purple: #a78bfa; --green: #34d399; --orange: #fbbf24; --red: #f87171; --pink: #f472b6; --teal: #2dd4bf; --text: #dce4f0; --text2: #8295b5; --text3: #4a5f80; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+  .hero { text-align: center; padding: 60px 32px 44px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 30% 10%, rgba(74,158,255,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 70% 90%, rgba(167,139,250,0.04) 0%, transparent 70%); }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; position: relative; background: linear-gradient(135deg, #dce4f0 20%, #4a9eff 50%, #a78bfa 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .hero p { font-size: 0.92rem; color: var(--text2); position: relative; max-width: 680px; margin: 0 auto; }
+  .container { max-width: 1340px; margin: 0 auto; padding: 48px 28px; }
+  .section { margin-bottom: 64px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .sn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 3px 10px; border-radius: 5px; }
+  .st { font-size: 1.5rem; font-weight: 700; }
+  .sd { color: var(--text2); font-size: 0.88rem; margin-bottom: 26px; max-width: 940px; border-left: 3px solid var(--border); padding-left: 16px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; transition: border-color 0.3s; }
+  .card:hover { border-color: var(--border-focus); }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-card-alt); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-size: 1rem; font-weight: 600; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .card-body { padding: 24px; }
+  .card-note { font-size: 0.8rem; color: var(--text3); margin-bottom: 18px; font-style: italic; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
+  .compare-table tr:hover td { background: rgba(74,158,255,0.03); }
+  .compare-table .dim { color: var(--text2); }
+  .compare-table .highlight { color: var(--green); font-weight: 500; }
+  .compare-table .warn { color: var(--orange); }
+  .insight { background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05)); border: 1px solid rgba(74,158,255,0.18); border-radius: 12px; padding: 22px 26px; margin: 24px 0; }
+  .insight h4 { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .insight p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .op-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .op-card:hover { border-color: var(--border-focus); transform: translateY(-1px); }
+  .op-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .op-card.cat-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+  .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-card .op-count { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(74,158,255,0.1); color: var(--blue); padding: 2px 8px; border-radius: 10px; }
+  .op-list { list-style: none; padding: 0; }
+  .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .op-name { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(34,211,238,0.06); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; min-width: 100px; }
+  .op-list .op-desc { color: var(--text2); }
+  .spec-block { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text2); line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .spec-block .key { color: var(--cyan); }
+  .spec-block .str { color: var(--green); }
+  .spec-block .num { color: var(--orange); }
+  .spec-block .comment { color: var(--text3); font-style: italic; }
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { position: relative; }
+  .nav-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: inline-block; }
+  .nav-group:hover .nav-group-label { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-width: 180px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200; }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); text-decoration: none; padding: 7px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: block; }
+  .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+  .hero { padding-top: 48px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; background: rgba(34,211,238,0.06); padding: 1px 5px; border-radius: 3px; color: var(--cyan); }
+
+  /* ============================================
+     SIDEBAR NAVIGATION
+     ============================================ */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
+    background: var(--bg-raised); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-brand {
+    display: block; padding: 20px 22px 16px; font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #4a9eff, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .sidebar-group { padding: 0; }
+  .sidebar-group-label {
+    display: block; padding: 14px 22px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .sidebar-link {
+    display: block; padding: 7px 22px 7px 32px; font-size: 0.82rem; color: var(--text2);
+    text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: var(--text); background: rgba(74,158,255,0.06); }
+  .sidebar-link.active {
+    color: var(--blue); background: rgba(74,158,255,0.08);
+    border-left-color: var(--blue); font-weight: 500;
+  }
+  /* Push main content right */
+  .page-wrapper { margin-left: 260px; }
+  /* Hide old topnav */
+  .topnav { display: none !important; }
+  /* Mobile toggle */
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 12px; cursor: pointer; font-size: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .page-wrapper { margin-left: 0; }
+  }
+
+</style>
+</head>
+<body data-page="file-reference">
+<button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
+  <div class="sidebar-group">
+    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">01 架构</span>
+    <a href="../01-architecture/system-overview.html" class="sidebar-link" data-page="system-overview">系统总览</a>
+    <a href="../01-architecture/file-reference.html" class="sidebar-link active" data-page="file-reference">文件参考</a>
+    <a href="../01-architecture/platform-compatibility.html" class="sidebar-link" data-page="platform-compatibility">平台兼容性</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">02 核心系统</span>
+    <a href="../02-core-systems/spec-system.html" class="sidebar-link" data-page="spec-system">Spec 系统</a>
+    <a href="../02-core-systems/task-system.html" class="sidebar-link" data-page="task-system">任务系统</a>
+    <a href="../02-core-systems/workspace-system.html" class="sidebar-link" data-page="workspace-system">工作区系统</a>
+    <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">03 自动化</span>
+    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../03-automation/ralph-loop.html" class="sidebar-link" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">04 自定义</span>
+    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+  </div>
+</nav>
+<div class="page-wrapper">
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+    <div class="nav-links">
+      <div class="nav-group"><a href="../index.html" class="nav-link" data-page="index">首页</a></div>
+      <div class="nav-group">
+        <span class="nav-group-label">01 架构</span>
+        <div class="nav-dropdown">
+          <a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a>
+          <a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a>
+          <a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">02 核心系统</span>
+        <div class="nav-dropdown">
+          <a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a>
+          <a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a>
+          <a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a>
+          <a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">03 自动化</span>
+        <div class="nav-dropdown">
+          <a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a>
+          <a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a>
+          <a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a>
+          <a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a>
+          <a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-label">04 自定义</span>
+        <div class="nav-dropdown">
+          <a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a>
+          <a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a>
+          <a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a>
+          <a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a>
+          <a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a>
+          <a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a>
+          <a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">ARCHITECTURE</div>
+  <h1>Workspace-Tools 文件参考</h1>
+  <p><code>.workspace-tools/</code> 目录下所有文件的完整参考。</p>
+</div>
+
+<div class="container">
+<!-- Section 01: 目录结构 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">目录结构</span>
+  </div>
+  <p class="sd">.workspace-tools/ 目录的完整文件树。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>文件树</h3>
+      <span class="card-badge">STRUCTURE</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">.workspace-tools/</span>
+├── <span class="str">.developer</span>              <span class="comment"># 开发者身份（gitignored）</span>
+├── <span class="str">.current-task</span>           <span class="comment"># 活跃任务指针（gitignored）</span>
+├── <span class="str">.ralph-state.json</span>       <span class="comment"># Ralph Loop 状态（gitignored）</span>
+├── <span class="str">.template-hashes.json</span>   <span class="comment"># 模板版本追踪</span>
+├── <span class="str">.version</span>                <span class="comment"># Workspace-Tools CLI 版本</span>
+├── <span class="str">.gitignore</span>              <span class="comment"># Git 排除规则</span>
+├── <span class="str">workflow.md</span>             <span class="comment"># 主工作流文档</span>
+├── <span class="str">worktree.yaml</span>           <span class="comment"># Multi-Session 配置</span>
+│
+├── <span class="key">workspace/</span>              <span class="comment"># 开发者工作区</span>
+├── <span class="key">tasks/</span>                  <span class="comment"># 任务追踪</span>
+├── <span class="key">spec/</span>                   <span class="comment"># 编码规范</span>
+└── <span class="key">scripts/</span>                <span class="comment"># 自动化脚本</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 02: 根目录文件速查 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">根目录文件速查</span>
+  </div>
+  <p class="sd">每个根目录文件的用途、创建者和格式。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>文件速查表</h3>
+      <span class="card-badge">REFERENCE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>文件</th>
+            <th>用途</th>
+            <th>创建者</th>
+            <th>格式</th>
+            <th>Gitignored</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.developer</code></td>
+            <td>当前开发者身份</td>
+            <td class="dim">init_developer.py</td>
+            <td class="dim">纯文本（单行名称）</td>
+            <td class="highlight">是</td>
+          </tr>
+          <tr>
+            <td><code>.current-task</code></td>
+            <td>活跃任务目录指针</td>
+            <td class="dim">task.py start</td>
+            <td class="dim">纯文本（相对路径）</td>
+            <td class="highlight">是</td>
+          </tr>
+          <tr>
+            <td><code>.ralph-state.json</code></td>
+            <td>Ralph Loop 迭代状态</td>
+            <td class="dim">ralph-loop.py</td>
+            <td class="dim">JSON</td>
+            <td class="highlight">是</td>
+          </tr>
+          <tr>
+            <td><code>.template-hashes.json</code></td>
+            <td>模板文件版本哈希</td>
+            <td class="dim">workspace-tools init/update</td>
+            <td class="dim">JSON（路径→SHA-256）</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><code>.version</code></td>
+            <td>已安装的 CLI 版本号</td>
+            <td class="dim">workspace-tools init/update</td>
+            <td class="dim">纯文本（semver）</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><code>.gitignore</code></td>
+            <td>Git 排除规则</td>
+            <td class="dim">workspace-tools init</td>
+            <td class="dim">gitignore 语法</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><code>workflow.md</code></td>
+            <td>主工作流文档</td>
+            <td class="dim">workspace-tools init</td>
+            <td class="dim">Markdown</td>
+            <td>否</td>
+          </tr>
+          <tr>
+            <td><code>worktree.yaml</code></td>
+            <td>Multi-Session / Ralph Loop 配置</td>
+            <td class="dim">workspace-tools init</td>
+            <td class="dim">YAML</td>
+            <td>否</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- Section 03: 文件详情 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">文件详情</span>
+  </div>
+  <p class="sd">每个文件的详细说明、格式示例和字段定义。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>.developer</h3>
+      <span class="card-badge">IDENTITY</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">存储当前开发者身份，每台机器独立维护。被 Hooks 和脚本读取，用于确定当前开发者工作区。</p>
+      <div class="spec-block"><span class="str">taosu</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>.current-task</h3>
+      <span class="card-badge">POINTER</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">指向当前活跃的任务目录，供 Hooks 和脚本定位任务上下文。</p>
+      <div class="spec-block"><span class="str">.workspace-tools/tasks/01-31-add-login-taosu</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>.ralph-state.json</h3>
+      <span class="card-badge">STATE</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">追踪 Ralph Loop（Claude Code 专用）的迭代状态。</p>
+      <div class="spec-block">{
+  <span class="key">"task"</span>: <span class="str">".workspace-tools/tasks/01-31-add-login"</span>,
+  <span class="key">"iteration"</span>: <span class="num">2</span>,
+  <span class="key">"started_at"</span>: <span class="str">"2026-01-31T10:30:00"</span>
+}</div>
+      <table class="compare-table">
+        <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>task</code></td><td class="dim">string</td><td>任务目录路径</td></tr>
+          <tr><td><code>iteration</code></td><td class="dim">number</td><td>当前迭代次数（1-5）</td></tr>
+          <tr><td><code>started_at</code></td><td class="dim">ISO date</td><td>循环开始时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <h3>.template-hashes.json</h3>
+      <span class="card-badge">VERSION</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">追踪模板文件版本，供 workspace-tools update 判断文件是否被用户修改。</p>
+      <div class="spec-block">{
+  <span class="key">".workspace-tools/workflow.md"</span>: <span class="str">"028891d1fe839a266..."</span>,
+  <span class="key">".claude/hooks/session-start.py"</span>: <span class="str">"0a9899e80f6bfe15..."</span>
+}</div>
+      <div class="insight">
+        <h4>更新逻辑</h4>
+        <p>哈希匹配模板 → 自动更新；哈希不匹配 → 用户已修改，生成 <code>.new</code> 文件供手动合并。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>.version</h3>
+      <span class="card-badge">SEMVER</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">记录已安装的 Workspace-Tools CLI 版本，workspace-tools update 据此判断是否需要升级。</p>
+      <div class="spec-block"><span class="str">0.3.0-beta.5</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>.gitignore</h3>
+      <span class="card-badge">GIT</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">定义 .workspace-tools/ 目录下的 Git 排除规则。</p>
+      <table class="compare-table">
+        <thead><tr><th>排除模式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>.developer</code></td><td>开发者身份</td></tr>
+          <tr><td><code>.current-task</code></td><td>任务指针</td></tr>
+          <tr><td><code>.ralph-state.json</code></td><td>Ralph Loop 状态</td></tr>
+          <tr><td><code>.agents/</code></td><td>Agent 注册表</td></tr>
+          <tr><td><code>.agent-log / .agent-runner.sh</code></td><td>Agent 运行日志</td></tr>
+          <tr><td><code>.session-id</code></td><td>会话 ID</td></tr>
+          <tr><td><code>.plan-log</code></td><td>计划日志</td></tr>
+          <tr><td><code>*.tmp / .backup-* / *.new</code></td><td>临时文件</td></tr>
+          <tr><td><code>**/__pycache__/ / **/*.pyc</code></td><td>Python 缓存</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <h3>workflow.md</h3>
+      <span class="card-badge">WORKFLOW</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">主工作流文档，包含快速入门、工作流概览、会话流程、开发流程、最佳实践等章节。Claude Code 通过 session-start.py Hook 自动注入；Cursor 需手动读取。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>worktree.yaml</h3>
+      <span class="card-badge">CONFIG</span>
+    </div>
+    <div class="card-body">
+      <p class="card-note">配置 Multi-Session 和 Ralph Loop 的 worktree 行为。</p>
+      <div class="spec-block"><span class="key">worktree_dir</span>: <span class="str">../worktrees</span>
+<span class="key">copy</span>:
+  - <span class="str">.workspace-tools/.developer</span>
+  - <span class="str">.env</span>
+<span class="key">post_create</span>:
+  - <span class="str">npm install</span>
+<span class="key">verify</span>:
+  - <span class="str">pnpm lint</span>
+  - <span class="str">pnpm typecheck</span></div>
+    </div>
+  </div>
+</div>
+<!-- Section 04: 运行时文件 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">运行时文件（全部 Gitignored）</span>
+  </div>
+  <p class="sd">运行时动态创建的文件，不纳入版本控制。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>运行时文件一览</h3>
+      <span class="card-badge">RUNTIME</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead><tr><th>文件/目录</th><th>位置</th><th>用途</th><th>创建者</th></tr></thead>
+        <tbody>
+          <tr><td><code>.agents/</code></td><td class="dim">workspace/{dev}/.agents/</td><td>Agent 注册表（registry.json）</td><td class="dim">Multi-Session</td></tr>
+          <tr><td><code>.session-id</code></td><td class="dim">工作区内</td><td>Claude Code 会话 ID（UUID）</td><td class="dim">Multi-Session start.py</td></tr>
+          <tr><td><code>.agent-log</code></td><td class="dim">工作区内</td><td>Agent 执行日志</td><td class="dim">Multi-Session 脚本</td></tr>
+          <tr><td><code>.plan-log</code></td><td class="dim">任务目录内</td><td>Plan Agent 执行日志</td><td class="dim">Plan Agent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Section 05: 子目录与模板文件 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">子目录与模板文件</span>
+  </div>
+  <p class="sd">子目录用途索引和由 workspace-tools update 管理的模板文件。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>子目录</h3>
+      <span class="card-badge">DIRECTORIES</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead><tr><th>目录</th><th>用途</th><th>详细参考</th></tr></thead>
+        <tbody>
+          <tr><td><code>workspace/</code></td><td>开发者工作区（日志、索引）</td><td class="dim">core/workspace.md</td></tr>
+          <tr><td><code>tasks/</code></td><td>任务目录（PRD、上下文文件）</td><td class="dim">core/tasks.md</td></tr>
+          <tr><td><code>spec/</code></td><td>编码规范与指南</td><td class="dim">core/specs.md</td></tr>
+          <tr><td><code>scripts/</code></td><td>自动化脚本</td><td class="dim">core/scripts.md</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>模板文件（由 workspace-tools update 管理）</h3>
+      <span class="card-badge">TEMPLATE</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead><tr><th>文件</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>.workspace-tools/workflow.md</code></td><td>工作流文档</td></tr>
+          <tr><td><code>.workspace-tools/worktree.yaml</code></td><td>Multi-Session 配置</td></tr>
+          <tr><td><code>.workspace-tools/.gitignore</code></td><td>Git 排除规则</td></tr>
+          <tr><td><code>.claude/hooks/*.py</code></td><td>Hook 脚本</td></tr>
+          <tr><td><code>.claude/commands/*.md</code></td><td>斜杠命令</td></tr>
+          <tr><td><code>.claude/agents/*.md</code></td><td>Agent 定义</td></tr>
+          <tr><td><code>.cursor/commands/*.md</code></td><td>Cursor 命令（镜像）</td></tr>
+        </tbody>
+      </table>
+      <div class="insight">
+        <h4>更新流程</h4>
+        <p>对比 .template-hashes.json → 未修改则自动更新 → 已修改则生成 .new 文件 → 更新哈希。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Section 06: 文件生命周期 -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">06</span>
+    <span class="st">文件生命周期</span>
+  </div>
+  <p class="sd">文件在不同阶段的创建和清理流程。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>workspace-tools init 创建</h3>
+      <span class="card-badge">INIT</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">.workspace-tools/</span>
+├── <span class="str">.template-hashes.json</span>
+├── <span class="str">.version</span>
+├── <span class="str">.gitignore</span>
+├── <span class="str">workflow.md</span>
+├── <span class="str">worktree.yaml</span>
+├── <span class="key">spec/</span>  <span class="comment">(frontend/ backend/ guides/)</span>
+└── <span class="key">scripts/</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>运行时创建</h3>
+      <span class="card-badge">RUNTIME</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">.workspace-tools/</span>
+├── <span class="str">.developer</span>              <span class="comment">← init_developer.py</span>
+├── <span class="str">.current-task</span>           <span class="comment">← task.py start</span>
+├── <span class="str">.ralph-state.json</span>       <span class="comment">← ralph-loop.py</span>
+├── <span class="key">workspace/{dev}/</span>        <span class="comment">← init_developer.py</span>
+│   ├── <span class="str">index.md</span>
+│   ├── <span class="str">journal-1.md</span>
+│   └── <span class="key">.agents/</span>
+└── <span class="key">tasks/{task}/</span>           <span class="comment">← task.py create</span>
+    ├── <span class="str">task.json</span>
+    ├── <span class="str">prd.md</span>
+    └── <span class="str">*.jsonl</span></div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <h4>清理归档</h4>
+    <p>任务完成：<code>tasks/{task}/</code> → <code>tasks/archive/YYYY-MM/</code>。Worktree 移除：清除 <code>.agents/registry.json</code> 中对应条目。</p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+    sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 35 }
+  });
+  const p = document.body.dataset.page;
+  document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
+</script>
+</div>
+</body>
+</html>

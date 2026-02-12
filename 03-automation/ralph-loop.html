@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ralph Loop - Workspace-Tools Reference</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display&display=swap');
+  :root {
+    --bg: #060a12; --bg-raised: #0b1120; --bg-card: #0f1628; --bg-card-alt: #0a0f1e;
+    --border: #192240; --border-focus: #2a4080;
+    --blue: #4a9eff; --cyan: #22d3ee; --purple: #a78bfa; --green: #34d399;
+    --orange: #fbbf24; --red: #f87171; --pink: #f472b6; --teal: #2dd4bf;
+    --text: #dce4f0; --text2: #8295b5; --text3: #4a5f80;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+  .hero { text-align: center; padding: 60px 32px 44px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 40% at 30% 10%, rgba(74,158,255,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 70% 90%, rgba(167,139,250,0.04) 0%, transparent 70%); }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 20px; position: relative; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; position: relative; background: linear-gradient(135deg, #dce4f0 20%, #4a9eff 50%, #a78bfa 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; }
+  .hero p { font-size: 0.92rem; color: var(--text2); position: relative; max-width: 680px; margin: 0 auto; }
+  .container { max-width: 1340px; margin: 0 auto; padding: 48px 28px; }
+  .section { margin-bottom: 64px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+  .sn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; color: var(--cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.2); padding: 3px 10px; border-radius: 5px; }
+  .st { font-size: 1.5rem; font-weight: 700; }
+  .sd { color: var(--text2); font-size: 0.88rem; margin-bottom: 26px; max-width: 940px; border-left: 3px solid var(--border); padding-left: 16px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; transition: border-color 0.3s; }
+  .card:hover { border-color: var(--border-focus); }
+  .card-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--bg-card-alt); display: flex; align-items: center; justify-content: space-between; }
+  .card-head h3 { font-size: 1rem; font-weight: 600; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; padding: 3px 10px; border-radius: 4px; background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .card-body { padding: 24px; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 20px; }
+  .compare-table th { text-align: left; padding: 12px 16px; background: var(--bg-card-alt); border-bottom: 2px solid var(--border); color: var(--text2); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(25,34,64,0.5); color: var(--text); vertical-align: top; }
+  .compare-table tr:hover td { background: rgba(74,158,255,0.03); }
+  .compare-table .dim { color: var(--text2); }
+  .compare-table .highlight { color: var(--green); font-weight: 500; }
+  .compare-table .warn { color: var(--orange); }
+  .insight { background: linear-gradient(135deg, rgba(74,158,255,0.05), rgba(167,139,250,0.05)); border: 1px solid rgba(74,158,255,0.18); border-radius: 12px; padding: 22px 26px; margin: 24px 0; }
+  .insight h4 { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .insight p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .op-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .op-card:hover { border-color: var(--border-focus); transform: translateY(-1px); }
+  .op-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .op-card.cat-blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .op-card.cat-purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .op-card.cat-green::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .op-card.cat-orange::before { background: linear-gradient(90deg, var(--orange), var(--red)); }
+  .op-card.cat-cyan::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+  .op-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .op-list { list-style: none; padding: 0; }
+  .op-list li { font-size: 0.82rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid rgba(25,34,64,0.3); display: flex; align-items: flex-start; gap: 8px; }
+  .op-list li:last-child { border-bottom: none; }
+  .op-list .op-name { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(34,211,238,0.06); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; min-width: 100px; }
+  .op-list .op-desc { color: var(--text2); }
+  .spec-block { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text2); line-height: 1.8; overflow-x: auto; white-space: pre; }
+  .spec-block .key { color: var(--cyan); }
+  .spec-block .str { color: var(--green); }
+  .spec-block .num { color: var(--orange); }
+  .spec-block .comment { color: var(--text3); font-style: italic; }
+  .footer { text-align: center; padding: 36px; border-top: 1px solid var(--border); color: var(--text3); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .topnav { position: sticky; top: 0; z-index: 100; background: rgba(6,10,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 24px; }
+  .nav-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 52px; }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.05rem; text-decoration: none; margin-right: 20px; flex-shrink: 0; background: linear-gradient(135deg, #4a9eff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { position: relative; }
+  .nav-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: inline-block; }
+  .nav-group:hover .nav-group-label { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-width: 180px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200; }
+  .nav-group:hover .nav-dropdown { display: block; }
+  .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text2); text-decoration: none; padding: 7px 12px; border-radius: 6px; transition: all 0.2s; white-space: nowrap; display: block; }
+  .nav-link:hover { color: var(--text); background: rgba(74,158,255,0.08); }
+  .nav-link.active { color: var(--cyan); background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+  .hero { padding-top: 48px; }
+
+  /* ============================================
+     SIDEBAR NAVIGATION
+     ============================================ */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 200;
+    background: var(--bg-raised); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sidebar-brand {
+    display: block; padding: 20px 22px 16px; font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #4a9eff, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .sidebar-group { padding: 0; }
+  .sidebar-group-label {
+    display: block; padding: 14px 22px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .sidebar-link {
+    display: block; padding: 7px 22px 7px 32px; font-size: 0.82rem; color: var(--text2);
+    text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover { color: var(--text); background: rgba(74,158,255,0.06); }
+  .sidebar-link.active {
+    color: var(--blue); background: rgba(74,158,255,0.08);
+    border-left-color: var(--blue); font-weight: 500;
+  }
+  /* Push main content right */
+  .page-wrapper { margin-left: 260px; }
+  /* Hide old topnav */
+  .topnav { display: none !important; }
+  /* Mobile toggle */
+  .sidebar-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 8px 12px; cursor: pointer; font-size: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .page-wrapper { margin-left: 0; }
+  }
+
+</style>
+</head>
+<body data-page="ralph-loop">
+<button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <a href="../index.html" class="sidebar-brand">Workspace-Tools Docs</a>
+  <div class="sidebar-group">
+    <a href="../index.html" class="sidebar-link" data-page="index">首页</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">01 架构</span>
+    <a href="../01-architecture/system-overview.html" class="sidebar-link" data-page="system-overview">系统总览</a>
+    <a href="../01-architecture/file-reference.html" class="sidebar-link" data-page="file-reference">文件参考</a>
+    <a href="../01-architecture/platform-compatibility.html" class="sidebar-link" data-page="platform-compatibility">平台兼容性</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">02 核心系统</span>
+    <a href="../02-core-systems/spec-system.html" class="sidebar-link" data-page="spec-system">Spec 系统</a>
+    <a href="../02-core-systems/task-system.html" class="sidebar-link" data-page="task-system">任务系统</a>
+    <a href="../02-core-systems/workspace-system.html" class="sidebar-link" data-page="workspace-system">工作区系统</a>
+    <a href="../02-core-systems/scripts-reference.html" class="sidebar-link" data-page="scripts-reference">脚本参考</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">03 自动化</span>
+    <a href="../03-automation/hooks.html" class="sidebar-link" data-page="hooks">Hooks</a>
+    <a href="../03-automation/agents.html" class="sidebar-link" data-page="agents">Agents</a>
+    <a href="../03-automation/ralph-loop.html" class="sidebar-link active" data-page="ralph-loop">Ralph Loop</a>
+    <a href="../03-automation/multi-session.html" class="sidebar-link" data-page="multi-session">多会话</a>
+    <a href="../03-automation/worktree-config.html" class="sidebar-link" data-page="worktree-config">Worktree 配置</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">04 自定义</span>
+    <a href="../04-customization/overview.html" class="sidebar-link" data-page="overview">概览</a>
+    <a href="../04-customization/add-command.html" class="sidebar-link" data-page="add-command">添加命令</a>
+    <a href="../04-customization/add-agent.html" class="sidebar-link" data-page="add-agent">添加 Agent</a>
+    <a href="../04-customization/add-spec.html" class="sidebar-link" data-page="add-spec">添加 Spec</a>
+    <a href="../04-customization/add-phase.html" class="sidebar-link" data-page="add-phase">添加阶段</a>
+    <a href="../04-customization/modify-hook.html" class="sidebar-link" data-page="modify-hook">修改 Hook</a>
+    <a href="../04-customization/change-verify.html" class="sidebar-link" data-page="change-verify">修改验证</a>
+  </div>
+</nav>
+<div class="page-wrapper">
+
+<nav class="topnav"><div class="nav-inner">
+  <a href="../index.html" class="nav-brand">Workspace-Tools Docs</a>
+  <div class="nav-links">
+    <div class="nav-group"><a href="../index.html" class="nav-link" data-page="index">首页</a></div>
+    <div class="nav-group"><span class="nav-group-label">01 架构</span><div class="nav-dropdown"><a href="../01-architecture/system-overview.html" class="nav-link" data-page="system-overview">系统总览</a><a href="../01-architecture/file-reference.html" class="nav-link" data-page="file-reference">文件参考</a><a href="../01-architecture/platform-compatibility.html" class="nav-link" data-page="platform-compatibility">平台兼容性</a></div></div>
+    <div class="nav-group"><span class="nav-group-label">02 核心系统</span><div class="nav-dropdown"><a href="../02-core-systems/spec-system.html" class="nav-link" data-page="spec-system">Spec 系统</a><a href="../02-core-systems/task-system.html" class="nav-link" data-page="task-system">任务系统</a><a href="../02-core-systems/workspace-system.html" class="nav-link" data-page="workspace-system">工作区系统</a><a href="../02-core-systems/scripts-reference.html" class="nav-link" data-page="scripts-reference">脚本参考</a></div></div>
+    <div class="nav-group"><span class="nav-group-label">03 自动化</span><div class="nav-dropdown"><a href="../03-automation/hooks.html" class="nav-link" data-page="hooks">Hooks</a><a href="../03-automation/agents.html" class="nav-link" data-page="agents">Agents</a><a href="../03-automation/ralph-loop.html" class="nav-link" data-page="ralph-loop">Ralph Loop</a><a href="../03-automation/multi-session.html" class="nav-link" data-page="multi-session">多会话</a><a href="../03-automation/worktree-config.html" class="nav-link" data-page="worktree-config">Worktree 配置</a></div></div>
+    <div class="nav-group"><span class="nav-group-label">04 自定义</span><div class="nav-dropdown"><a href="../04-customization/overview.html" class="nav-link" data-page="overview">概览</a><a href="../04-customization/add-command.html" class="nav-link" data-page="add-command">添加命令</a><a href="../04-customization/add-agent.html" class="nav-link" data-page="add-agent">添加 Agent</a><a href="../04-customization/add-spec.html" class="nav-link" data-page="add-spec">添加 Spec</a><a href="../04-customization/add-phase.html" class="nav-link" data-page="add-phase">添加阶段</a><a href="../04-customization/modify-hook.html" class="nav-link" data-page="modify-hook">修改 Hook</a><a href="../04-customization/change-verify.html" class="nav-link" data-page="change-verify">修改验证</a></div></div>
+  </div>
+</div></nav>
+
+<div class="hero">
+  <div class="hero-tag">AUTOMATION</div>
+  <h1>Ralph Loop</h1>
+  <p>Check Agent 的质量门禁机制</p>
+</div>
+
+<div class="container">
+
+<!-- ========== SECTION 01: 概述 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">01</span>
+    <span class="st">概述</span>
+  </div>
+  <p class="sd">Ralph Loop 阻止 Check Agent 停止运行，直到所有验证命令通过。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Ralph Loop 流程</h3>
+      <span class="card-badge">FLOW</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block">┌──────────────────────────────────────────────────────────────────┐
+│                        RALPH LOOP                                │
+│                                                                  │
+│  Check Agent 完成工作                                             │
+│         │                                                        │
+│         ▼                                                        │
+│  SubagentStop hook 触发 ──► ralph-loop.py 执行                   │
+│         │                                                        │
+│         ▼                                                        │
+│  ┌────────────────────────────────────────────────────────┐     │
+│  │  运行 worktree.yaml 中的 verify 命令：                   │     │
+│  │    pnpm lint        → exit 0 ✓                          │     │
+│  │    pnpm typecheck   → exit 0 ✓                          │     │
+│  │    pnpm test        → exit 1 ✗                          │     │
+│  │  结果：失败（测试未通过）                                  │     │
+│  └────────────────────────────────────────────────────────┘     │
+│         │                                                        │
+│         ▼                                                        │
+│  ┌──────────────┐              ┌──────────────┐                 │
+│  │  全部通过？   │──── 是 ────►│  允许停止     │                 │
+│  └──────┬───────┘              └──────────────┘                 │
+│         │ 否                                                     │
+│         ▼                                                        │
+│  ┌──────────────┐                                               │
+│  │  阻止停止    │ ◄─── Agent 继续修复问题                        │
+│  │  注入错误信息 │                                               │
+│  └──────────────┘                                               │
+└──────────────────────────────────────────────────────────────────┘</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLACEHOLDER_RALPH_CONFIG -->
+
+<!-- ========== SECTION 02: 配置 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">02</span>
+    <span class="st">配置</span>
+  </div>
+  <p class="sd">在 <code>worktree.yaml</code> 的 <code>verify</code> 部分定义验证命令。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>verify 配置</h3>
+      <span class="card-badge">YAML</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">verify</span>:
+  - <span class="str">pnpm lint</span>
+  - <span class="str">pnpm typecheck</span>
+  <span class="comment"># - pnpm test</span>
+  <span class="comment"># - pnpm build</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 03: 常量 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">03</span>
+    <span class="st">常量</span>
+  </div>
+  <p class="sd">控制 Ralph Loop 行为的关键参数。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>常量参数</h3>
+      <span class="card-badge">CONSTANTS</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>常量</th><th>值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code style="color:var(--cyan)">MAX_ITERATIONS</code></td><td class="warn">5</td><td>最大循环次数</td></tr>
+          <tr><td><code style="color:var(--cyan)">STATE_TIMEOUT_MINUTES</code></td><td class="warn">30</td><td>状态文件超时时间</td></tr>
+          <tr><td><code style="color:var(--cyan)">COMMAND_TIMEOUT</code></td><td class="warn">120s</td><td>单条命令超时时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 04: 状态文件 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">04</span>
+    <span class="st">状态文件</span>
+  </div>
+  <p class="sd"><code>.workspace-tools/.ralph-state.json</code> 跨迭代追踪循环状态。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>状态文件格式</h3>
+      <span class="card-badge">JSON</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block">{
+  <span class="key">"task"</span>: <span class="str">".workspace-tools/tasks/01-31-add-login"</span>,
+  <span class="key">"iteration"</span>: <span class="num">2</span>,
+  <span class="key">"started_at"</span>: <span class="str">"2026-01-31T10:30:00"</span>
+}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 05: 迭代流程 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">05</span>
+    <span class="st">迭代流程</span>
+  </div>
+  <p class="sd">从第 1 次到第 5 次迭代的完整行为。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-blue">
+      <h4>第 1 次迭代</h4>
+      <ul class="op-list">
+        <li><span class="op-desc">Check Agent 完成 → SubagentStop hook 触发 → ralph-loop.py 创建状态文件（iteration=1）→ 运行验证命令 → 若失败则阻止停止并注入错误信息 → Agent 继续修复</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-purple">
+      <h4>第 2-5 次迭代</h4>
+      <ul class="op-list">
+        <li><span class="op-desc">Agent 再次尝试停止 → Hook 读取状态文件并递增迭代计数 → 再次运行验证命令 → 重复直到通过或达到最大次数</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-orange">
+      <h4>达到最大迭代次数</h4>
+      <ul class="op-list">
+        <li><span class="op-desc">第 5 次仍失败 → 允许停止（防止无限循环）→ 记录警告日志</span></li>
+      </ul>
+    </div>
+    <div class="op-card cat-cyan">
+      <h4>超时处理</h4>
+      <ul class="op-list">
+        <li><span class="op-desc">状态文件超过 30 分钟 → 重置状态 → 视为第 1 次迭代</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PLACEHOLDER_RALPH_VERIFY -->
+
+<!-- ========== SECTION 06: 验证命令 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">06</span>
+    <span class="st">验证命令</span>
+  </div>
+  <p class="sd">命令按配置顺序执行，第一个失败即停止后续执行。建议按快到慢排序。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>推荐排序</h3>
+      <span class="card-badge">VERIFY</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="key">verify</span>:
+  - <span class="str">pnpm lint</span>        <span class="comment"># 先执行（快）</span>
+  - <span class="str">pnpm typecheck</span>   <span class="comment"># 其次</span>
+  - <span class="str">pnpm test</span>        <span class="comment"># 最后（慢）</span></div>
+      <ul class="op-list" style="margin-top:16px;">
+        <li><span class="op-name">Exit 0</span><span class="op-desc">通过</span></li>
+        <li><span class="op-name">非零</span><span class="op-desc">失败</span></li>
+        <li><span class="op-name">超时</span><span class="op-desc">每条命令有 120 秒超时限制</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 07: 回退机制 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">07</span>
+    <span class="st">回退机制：完成标记</span>
+  </div>
+  <p class="sd">当 <code>worktree.yaml</code> 中没有 <code>verify</code> 配置时，Ralph Loop 使用完成标记。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>完成标记机制</h3>
+      <span class="card-badge">FALLBACK</span>
+    </div>
+    <div class="card-body">
+      <ul class="op-list" style="margin-bottom:16px;">
+        <li><span class="op-name">Step 1</span><span class="op-desc">读取 check.jsonl 中的 reason 字段</span></li>
+        <li><span class="op-name">Step 2</span><span class="op-desc">生成预期标记：{REASON}_FINISH</span></li>
+        <li><span class="op-name">Step 3</span><span class="op-desc">检查 Agent 输出是否包含所有标记，缺少则阻止停止</span></li>
+      </ul>
+      <div class="spec-block">{<span class="key">"file"</span>: <span class="str">"..."</span>, <span class="key">"reason"</span>: <span class="str">"typecheck"</span>}
+{<span class="key">"file"</span>: <span class="str">"..."</span>, <span class="key">"reason"</span>: <span class="str">"lint"</span>}
+
+<span class="comment">预期标记：TYPECHECK_FINISH、LINT_FINISH</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 08: 自定义配置 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">08</span>
+    <span class="st">自定义配置</span>
+  </div>
+  <p class="sd">不同语言的 verify 配置示例。</p>
+
+  <div class="op-grid">
+    <div class="op-card cat-green">
+      <h4>Go</h4>
+      <div class="spec-block"><span class="key">verify</span>:
+  - <span class="str">go fmt ./...</span>
+  - <span class="str">go vet ./...</span>
+  - <span class="str">go test ./...</span></div>
+    </div>
+    <div class="op-card cat-blue">
+      <h4>Python</h4>
+      <div class="spec-block"><span class="key">verify</span>:
+  - <span class="str">ruff check .</span>
+  - <span class="str">mypy .</span>
+  - <span class="str">pytest</span></div>
+    </div>
+    <div class="op-card cat-orange">
+      <h4>Rust</h4>
+      <div class="spec-block"><span class="key">verify</span>:
+  - <span class="str">cargo fmt --check</span>
+  - <span class="str">cargo clippy</span>
+  - <span class="str">cargo test</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 09: 调试 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">09</span>
+    <span class="st">调试</span>
+  </div>
+  <p class="sd">排查 Ralph Loop 问题的方法。</p>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>调试命令</h3>
+      <span class="card-badge">DEBUG</span>
+    </div>
+    <div class="card-body">
+      <div class="spec-block"><span class="comment"># 查看状态</span>
+cat .workspace-tools/.ralph-state.json
+
+<span class="comment"># 手动验证</span>
+pnpm lint && pnpm typecheck && pnpm test
+
+<span class="comment"># 重置状态</span>
+rm .workspace-tools/.ralph-state.json</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Hook 输出关键信息</h3>
+      <span class="card-badge">OUTPUT</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>输出</th><th>含义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="highlight">"Verification passed"</td><td>所有命令通过</td></tr>
+          <tr><td class="warn">"Verification failed"</td><td>阻止停止，显示错误</td></tr>
+          <tr><td style="color:var(--red)">"Max iterations reached"</td><td>放弃重试</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 10: 禁用 ========== -->
+<div class="section">
+  <div class="section-head">
+    <span class="sn">10</span>
+    <span class="st">禁用 Ralph Loop</span>
+  </div>
+  <p class="sd">两种方式禁用 Ralph Loop。</p>
+
+  <div class="insight">
+    <h4>禁用方式</h4>
+    <p>1. 从 <code>worktree.yaml</code> 中移除 <code>verify</code> 配置<br>2. 或从 settings.json 中移除 SubagentStop hook<br><br><strong style="color:var(--orange)">注意</strong>：禁用后代码质量将不会被自动验证。</p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">WORKSPACE-TOOLS REFERENCE DOCS · 2026</div>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }, sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 35 } });
+  const p = document.body.dataset.page;
+  document.querySelectorAll('.nav-link[data-page="'+p+'"]').forEach(el => el.classList.add('active'));
+</script>
+</div>
+</body>
+</html>
